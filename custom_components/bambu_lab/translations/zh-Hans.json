@@ -97,7 +97,10 @@
             "data": {
               "disable_ssl_verify": "禁用SSL验证",
               "enable_firmware_update": "启用固件更新支持",
-              "register_cards": "将 Bambu Lab 卡添加到仪表板资源中（当任何打印机打开该卡时，它们会保留）："
+              "register_cards": "将 Bambu Lab 卡添加到仪表板资源中（当任何打印机打开该卡时，它们会保留）：",
+              "slicer_key": "切片器私钥（可选）：",
+              "slicer_cert": "切片器证书（可选）：",
+              "slicer_crl": "切片器 CRL（可选）："
             }
           }
         }
@@ -121,7 +124,10 @@
             "data": {
               "disable_ssl_verify": "禁用SSL验证",
               "enable_firmware_update": "启用固件更新支持",
-              "register_cards": "将 Bambu Lab 卡添加到仪表板资源中（当任何打印机打开该卡时，它们会保留）："
+              "register_cards": "将 Bambu Lab 卡添加到仪表板资源中（当任何打印机打开该卡时，它们会保留）：",
+              "slicer_key": "切片器私钥（可选）：",
+              "slicer_cert": "切片器证书（可选）：",
+              "slicer_crl": "切片器 CRL（可选）："
             }
           }
         }
@@ -220,7 +226,10 @@
             "data": {
               "disable_ssl_verify": "禁用SSL验证",
               "enable_firmware_update": "启用固件更新支持",
-              "register_cards": "将 Bambu Lab 卡添加到仪表板资源中（当任何打印机打开该卡时，它们会保留）："
+              "register_cards": "将 Bambu Lab 卡添加到仪表板资源中（当任何打印机打开该卡时，它们会保留）：",
+              "slicer_key": "切片器私钥（可选）：",
+              "slicer_cert": "切片器证书（可选）：",
+              "slicer_crl": "切片器 CRL（可选）："
             }
           }
         }
@@ -243,7 +252,10 @@
             "data": {
               "disable_ssl_verify": "禁用SSL验证",
               "enable_firmware_update": "启用固件更新支持",
-              "register_cards": "将 Bambu Lab 卡添加到仪表板资源中（当任何打印机打开该卡时，它们会保留）："
+              "register_cards": "将 Bambu Lab 卡添加到仪表板资源中（当任何打印机打开该卡时，它们会保留）：",
+              "slicer_key": "切片器私钥（可选）：",
+              "slicer_cert": "切片器证书（可选）：",
+              "slicer_crl": "切片器 CRL（可选）："
             }
           }
         }

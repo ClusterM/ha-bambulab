@@ -176,3 +176,12 @@ AIRDUCT_SET_MODE_TEMPLATE = {"print": {"sequence_id": "0", "command": "set_airdu
 # MachineObject::command_switch_camera sends it, peer_name included: how the firmware treats
 # another value is unknown.
 SWITCH_LIVEVIEW_CAMERA_TEMPLATE = {"camera": {"sequence_id": "0", "command": "change_liveview_cam_idx", "camera_id": 4, "peer_name": "studio", "version": 1}}
+
+APP_CERT_INSTALL_TEMPLATE = {
+    "security": {
+        "command": "app_cert_install",
+        "sequence_id": "0",
+        "app_cert": "",
+        "crl": "",
+    }
+}

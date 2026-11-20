@@ -390,7 +390,7 @@ class Device:
             return True
         elif feature == Features.PROMPT_SOUND:
             if model in (a1_printers | a2_printers | h2_printers | swaptek_printers | p2_printers | x2_printers):
-                return not self.print_fun.mqtt_signature_required
+                return not self.print_fun.mqtt_control_blocked
             return False
         elif feature == Features.AMS_SWITCH_COMMAND:
             if model in p1_printers:
@@ -4448,13 +4448,17 @@ class HotendRack:
         with self._move_lock:
             device = self._client._device
             return bool(
-                self.is_swaptek and device.has_full_printer_data and device.info.online
+                self.is_swaptek
+                and device.has_full_printer_data
+                and device.info.online
                 and device.supports_feature(Features.HOTEND_RACK)
-                and not device.print_fun.mqtt_signature_required
+                and not device.print_fun.mqtt_control_blocked
                 and self._print_state_known
                 and device.print_job.gcode_state in ("IDLE", "FINISH", "FAILED")
-                and self._holder_stat_known and self.holder_stat == 0
-                and self._holder_job == 0 and self._move_pending_at is None
+                and self._holder_stat_known
+                and self.holder_stat == 0
+                and self._holder_job == 0
+                and self._move_pending_at is None
             )
 
     def move(self, direction: str) -> bool:
@@ -6162,10 +6166,18 @@ class PrintFun:
         else:
             self._encryption_enabled = self._flag3_authorization_control
 
-        if self._encryption_enabled and not self._fired_encryption_enabled_event:
+        if (
+            self._encryption_enabled
+            and not self._client.mqtt_signing_enabled
+            and not self._fired_encryption_enabled_event
+        ):
             self._fired_encryption_enabled_event = True
             self._client.callback("event_printer_mqtt_encryption_enabled")
-        elif not self._encryption_enabled and self._fired_encryption_enabled_event:
+        elif (
+            not self._encryption_enabled
+            and not self._client.mqtt_signing_enabled
+            and self._fired_encryption_enabled_event
+        ):
             # Signing is no longer required (e.g. developer mode was turned on). The
             # control entities were skipped at setup, so let the coordinator reload.
             self._fired_encryption_enabled_event = False
@@ -6193,6 +6205,11 @@ class PrintFun:
         except ValueError:
             return False
         return (fun2 & Print_Fun2_Values.REMOTE_DRYING) != 0
+
+    @property
+    def mqtt_control_blocked(self) -> bool:
+        # True only when the firmware requires a signature AND we cannot sign.
+        return self._encryption_enabled and not self._client.mqtt_signing_enabled
 
 
 @dataclass

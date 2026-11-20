@@ -221,7 +221,7 @@ PRINTER_BINARY_SENSORS: tuple[BambuLabBinarySensorEntityDescription, ...] = (
         translation_key="timelapse",
         icon="mdi:camera",
         device_class=BinarySensorDeviceClass.RUNNING,
-        is_on_fn=lambda self: self.coordinator.get_model().camera.timelapse == 'enable'
+        is_on_fn=lambda self: self.coordinator.get_model().camera.timelapse == "enable",
     ),
     BambuLabBinarySensorEntityDescription(
         key="extruder_filament_state",
@@ -231,14 +231,22 @@ PRINTER_BINARY_SENSORS: tuple[BambuLabBinarySensorEntityDescription, ...] = (
     BambuLabBinarySensorEntityDescription(
         key="left_extruder_filament_state",
         translation_key="left_extruder_filament_state",
-        is_on_fn=lambda self: self.coordinator.get_model().info.left_extruder_filament_state,
-        exists_fn=lambda coordinator: coordinator.get_model().supports_feature(Features.DUAL_NOZZLES),
+        is_on_fn=lambda self: (
+            self.coordinator.get_model().info.left_extruder_filament_state
+        ),
+        exists_fn=lambda coordinator: coordinator.get_model().supports_feature(
+            Features.DUAL_NOZZLES
+        ),
     ),
     BambuLabBinarySensorEntityDescription(
         key="right_extruder_filament_state",
         translation_key="right_extruder_filament_state",
-        is_on_fn=lambda self: self.coordinator.get_model().info.right_extruder_filament_state,
-        exists_fn=lambda coordinator: coordinator.get_model().supports_feature(Features.DUAL_NOZZLES),
+        is_on_fn=lambda self: (
+            self.coordinator.get_model().info.right_extruder_filament_state
+        ),
+        exists_fn=lambda coordinator: coordinator.get_model().supports_feature(
+            Features.DUAL_NOZZLES
+        ),
     ),
     BambuLabBinarySensorEntityDescription(
         key="hms",
@@ -246,7 +254,7 @@ PRINTER_BINARY_SENSORS: tuple[BambuLabBinarySensorEntityDescription, ...] = (
         device_class=BinarySensorDeviceClass.PROBLEM,
         entity_category=EntityCategory.DIAGNOSTIC,
         is_on_fn=lambda self: self.coordinator.get_model().hms.error_count != 0,
-        extra_attributes=lambda self: self.coordinator.get_model().hms.errors
+        extra_attributes=lambda self: self.coordinator.get_model().hms.errors,
     ),
     BambuLabBinarySensorEntityDescription(
         key="print_error",
@@ -254,14 +262,14 @@ PRINTER_BINARY_SENSORS: tuple[BambuLabBinarySensorEntityDescription, ...] = (
         device_class=BinarySensorDeviceClass.PROBLEM,
         entity_category=EntityCategory.DIAGNOSTIC,
         is_on_fn=lambda self: self.coordinator.get_model().print_error.on != 0,
-        extra_attributes=lambda self: self.coordinator.get_model().print_error.error
+        extra_attributes=lambda self: self.coordinator.get_model().print_error.error,
     ),
     BambuLabBinarySensorEntityDescription(
         key="online",
         translation_key="online",
         device_class=BinarySensorDeviceClass.RUNNING,
         entity_category=EntityCategory.DIAGNOSTIC,
-        is_on_fn=lambda self: self.coordinator.get_model().info.online
+        is_on_fn=lambda self: self.coordinator.get_model().info.online,
     ),
     BambuLabBinarySensorEntityDescription(
         key="firmware_update",
@@ -269,7 +277,9 @@ PRINTER_BINARY_SENSORS: tuple[BambuLabBinarySensorEntityDescription, ...] = (
         device_class=BinarySensorDeviceClass.UPDATE,
         entity_category=EntityCategory.DIAGNOSTIC,
         is_on_fn=lambda self: self.coordinator.get_model().info.new_version_state == 1,
-        exists_fn=lambda coordinator: not coordinator.get_option_enabled(Options.FIRMWAREUPDATE),
+        exists_fn=lambda coordinator: (
+            not coordinator.get_option_enabled(Options.FIRMWAREUPDATE)
+        ),
     ),
     BambuLabBinarySensorEntityDescription(
         key="door_open",
@@ -277,14 +287,20 @@ PRINTER_BINARY_SENSORS: tuple[BambuLabBinarySensorEntityDescription, ...] = (
         device_class=BinarySensorDeviceClass.DOOR,
         entity_category=EntityCategory.DIAGNOSTIC,
         is_on_fn=lambda self: self.coordinator.get_model().info.door_open,
-        exists_fn=lambda coordinator: coordinator.get_model().supports_feature(Features.DOOR_SENSOR),
+        exists_fn=lambda coordinator: coordinator.get_model().supports_feature(
+            Features.DOOR_SENSOR
+        ),
     ),
     BambuLabBinarySensorEntityDescription(
         key="p1s_upgrade_installed",
         translation_key="p1s_upgrade_installed",
         entity_category=EntityCategory.DIAGNOSTIC,
-        is_on_fn=lambda self: self.coordinator.get_model().home_flag.p1s_upgrade_installed,
-        exists_fn=lambda coordinator: coordinator.get_model().info.device_type == Printers.P1P,
+        is_on_fn=lambda self: (
+            self.coordinator.get_model().home_flag.p1s_upgrade_installed
+        ),
+        exists_fn=lambda coordinator: (
+            coordinator.get_model().info.device_type == Printers.P1P
+        ),
     ),
     BambuLabBinarySensorEntityDescription(
         key="top_cover_open",
@@ -292,22 +308,30 @@ PRINTER_BINARY_SENSORS: tuple[BambuLabBinarySensorEntityDescription, ...] = (
         device_class=BinarySensorDeviceClass.DOOR,
         entity_category=EntityCategory.DIAGNOSTIC,
         is_on_fn=lambda self: self.coordinator.get_model().info.top_cover_open,
-        exists_fn=lambda coordinator: coordinator.get_model().supports_feature(Features.TOP_COVER_SENSOR),
+        exists_fn=lambda coordinator: coordinator.get_model().supports_feature(
+            Features.TOP_COVER_SENSOR
+        ),
     ),
     BambuLabBinarySensorEntityDescription(
         key="developer_lan_mode",
         translation_key="developer_lan_mode",
         device_class=BinarySensorDeviceClass.RUNNING,
         entity_category=EntityCategory.DIAGNOSTIC,
-        is_on_fn=lambda self: self.coordinator.get_model().supports_feature(Features.MQTT_ENCRYPTION_FIRMWARE)
-                          and not self.coordinator.get_model().print_fun.mqtt_signature_required,
+        is_on_fn=lambda self: (
+            self.coordinator.get_model().supports_feature(
+                Features.MQTT_ENCRYPTION_FIRMWARE
+            )
+            and not self.coordinator.get_model().print_fun.mqtt_control_blocked
+        ),
     ),
     BambuLabBinarySensorEntityDescription(
         key="mqtt_encryption",
         translation_key="mqtt_encryption",
         device_class=BinarySensorDeviceClass.RUNNING,
         entity_category=EntityCategory.DIAGNOSTIC,
-        is_on_fn=lambda self: self.coordinator.get_model().supports_feature(Features.MQTT_ENCRYPTION_FIRMWARE),
+        is_on_fn=lambda self: self.coordinator.get_model().supports_feature(
+            Features.MQTT_ENCRYPTION_FIRMWARE
+        ),
     ),
     BambuLabBinarySensorEntityDescription(
         key="hybrid_mode_blocks_control",

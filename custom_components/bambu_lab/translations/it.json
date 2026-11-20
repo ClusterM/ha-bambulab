@@ -97,7 +97,10 @@
             "data": {
               "disable_ssl_verify": "Disabilita la verifica SSL",
               "enable_firmware_update": "Abilita supporto per l'aggiornamento del firmware",
-              "register_cards": "Aggiungi le schede Bambu Lab alle risorse del dashboard (rimangono finché qualsiasi stampante è attiva):"
+              "register_cards": "Aggiungi le schede Bambu Lab alle risorse del dashboard (rimangono finché qualsiasi stampante è attiva):",
+              "slicer_key": "Chiave privata dello slicer (opzionale):",
+              "slicer_cert": "Certificato dello slicer (opzionale):",
+              "slicer_crl": "CRL dello slicer (opzionale):"
             }
           }
         }
@@ -121,7 +124,10 @@
             "data": {
               "disable_ssl_verify": "Disabilita la verifica SSL",
               "enable_firmware_update": "Abilita supporto per l'aggiornamento del firmware",
-              "register_cards": "Aggiungi le schede Bambu Lab alle risorse del dashboard (rimangono finché qualsiasi stampante è attiva):"
+              "register_cards": "Aggiungi le schede Bambu Lab alle risorse del dashboard (rimangono finché qualsiasi stampante è attiva):",
+              "slicer_key": "Chiave privata dello slicer (opzionale):",
+              "slicer_cert": "Certificato dello slicer (opzionale):",
+              "slicer_crl": "CRL dello slicer (opzionale):"
             }
           }
         }
@@ -220,7 +226,10 @@
             "data": {
               "disable_ssl_verify": "Disabilita la verifica SSL",
               "enable_firmware_update": "Abilita supporto per l'aggiornamento del firmware",
-              "register_cards": "Aggiungi le schede Bambu Lab alle risorse del dashboard (rimangono finché qualsiasi stampante è attiva):"
+              "register_cards": "Aggiungi le schede Bambu Lab alle risorse del dashboard (rimangono finché qualsiasi stampante è attiva):",
+              "slicer_key": "Chiave privata dello slicer (opzionale):",
+              "slicer_cert": "Certificato dello slicer (opzionale):",
+              "slicer_crl": "CRL dello slicer (opzionale):"
             }
           }
         }
@@ -243,7 +252,10 @@
             "data": {
               "disable_ssl_verify": "Disabilita la verifica SSL",
               "enable_firmware_update": "Abilita supporto per l'aggiornamento del firmware",
-              "register_cards": "Aggiungi le schede Bambu Lab alle risorse del dashboard (rimangono finché qualsiasi stampante è attiva):"
+              "register_cards": "Aggiungi le schede Bambu Lab alle risorse del dashboard (rimangono finché qualsiasi stampante è attiva):",
+              "slicer_key": "Chiave privata dello slicer (opzionale):",
+              "slicer_cert": "Certificato dello slicer (opzionale):",
+              "slicer_crl": "CRL dello slicer (opzionale):"
             }
           }
         }
