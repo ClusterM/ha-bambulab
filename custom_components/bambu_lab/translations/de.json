@@ -99,7 +99,10 @@
             "data": {
               "disable_ssl_verify": "SSL-Überprüfung deaktivieren",
               "enable_firmware_update": "Unterstützung für Firmware-Updates aktivieren",
-              "register_cards": "Fügen Sie die Bambu Lab-Karten zu den Dashboard-Ressourcen hinzu (sie bleiben bestehen, solange dies auf einem beliebigen Drucker aktiviert ist):"
+              "register_cards": "Fügen Sie die Bambu Lab-Karten zu den Dashboard-Ressourcen hinzu (sie bleiben bestehen, solange dies auf einem beliebigen Drucker aktiviert ist):",
+              "slicer_key": "Privater Slicer-Schlüssel (optional):",
+              "slicer_cert": "Slicer-Zertifikat (optional):",
+              "slicer_crl": "Slicer-CRL (optional):"
             }
           }
         }
@@ -123,7 +126,10 @@
             "data": {
               "disable_ssl_verify": "SSL-Überprüfung deaktivieren",
               "enable_firmware_update": "Unterstützung für Firmware-Updates aktivieren",
-              "register_cards": "Fügen Sie die Bambu Lab-Karten zu den Dashboard-Ressourcen hinzu (sie bleiben bestehen, solange dies auf einem beliebigen Drucker aktiviert ist):"
+              "register_cards": "Fügen Sie die Bambu Lab-Karten zu den Dashboard-Ressourcen hinzu (sie bleiben bestehen, solange dies auf einem beliebigen Drucker aktiviert ist):",
+              "slicer_key": "Privater Slicer-Schlüssel (optional):",
+              "slicer_cert": "Slicer-Zertifikat (optional):",
+              "slicer_crl": "Slicer-CRL (optional):"
             }
           }
         }
@@ -226,7 +232,10 @@
             "data": {
               "disable_ssl_verify": "SSL-Überprüfung deaktivieren",
               "enable_firmware_update": "Unterstützung für Firmware-Updates aktivieren",
-              "register_cards": "Fügen Sie die Bambu Lab-Karten zu den Dashboard-Ressourcen hinzu (sie bleiben bestehen, solange dies auf einem beliebigen Drucker aktiviert ist):"
+              "register_cards": "Fügen Sie die Bambu Lab-Karten zu den Dashboard-Ressourcen hinzu (sie bleiben bestehen, solange dies auf einem beliebigen Drucker aktiviert ist):",
+              "slicer_key": "Privater Slicer-Schlüssel (optional):",
+              "slicer_cert": "Slicer-Zertifikat (optional):",
+              "slicer_crl": "Slicer-CRL (optional):"
             }
           }
         }
@@ -249,7 +258,10 @@
             "data": {
               "disable_ssl_verify": "SSL-Überprüfung deaktivieren",
               "enable_firmware_update": "Unterstützung für Firmware-Updates aktivieren",
-              "register_cards": "Fügen Sie die Bambu Lab-Karten zu den Dashboard-Ressourcen hinzu (sie bleiben bestehen, solange dies auf einem beliebigen Drucker aktiviert ist):"
+              "register_cards": "Fügen Sie die Bambu Lab-Karten zu den Dashboard-Ressourcen hinzu (sie bleiben bestehen, solange dies auf einem beliebigen Drucker aktiviert ist):",
+              "slicer_key": "Privater Slicer-Schlüssel (optional):",
+              "slicer_cert": "Slicer-Zertifikat (optional):",
+              "slicer_crl": "Slicer-CRL (optional):"
             }
           }
         }

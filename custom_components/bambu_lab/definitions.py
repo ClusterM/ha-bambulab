@@ -346,7 +346,7 @@ PRINTER_BINARY_SENSORS: tuple[BambuLabBinarySensorEntityDescription, ...] = (
             self.coordinator.get_model().supports_feature(
                 Features.MQTT_ENCRYPTION_FIRMWARE
             )
-            and not self.coordinator.get_model().print_fun.mqtt_signature_required
+            and not self.coordinator.get_model().print_fun.mqtt_control_blocked
         ),
     ),
     BambuLabBinarySensorEntityDescription(

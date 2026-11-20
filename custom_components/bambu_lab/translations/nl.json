@@ -99,7 +99,10 @@
             "data": {
               "disable_ssl_verify": "Schakel SSL -verificatie uit",
               "enable_firmware_update": "Ondersteuning van firmware -updates inschakelen",
-              "register_cards": "Voeg de Bambu Lab-kaarten toe aan de dashboardbronnen (ze blijven staan ​​zolang een printer dit aan heeft):"
+              "register_cards": "Voeg de Bambu Lab-kaarten toe aan de dashboardbronnen (ze blijven staan ​​zolang een printer dit aan heeft):",
+              "slicer_key": "Privésleutel van slicer (optioneel):",
+              "slicer_cert": "Slicer-certificaat (optioneel):",
+              "slicer_crl": "Slicer-CRL (optioneel):"
             }
           }
         }
@@ -123,7 +126,10 @@
             "data": {
               "disable_ssl_verify": "Schakel SSL -verificatie uit",
               "enable_firmware_update": "Ondersteuning van firmware -updates inschakelen",
-              "register_cards": "Voeg de Bambu Lab-kaarten toe aan de dashboardbronnen (ze blijven staan ​​zolang een printer dit aan heeft):"
+              "register_cards": "Voeg de Bambu Lab-kaarten toe aan de dashboardbronnen (ze blijven staan ​​zolang een printer dit aan heeft):",
+              "slicer_key": "Privésleutel van slicer (optioneel):",
+              "slicer_cert": "Slicer-certificaat (optioneel):",
+              "slicer_crl": "Slicer-CRL (optioneel):"
             }
           }
         }
@@ -226,7 +232,10 @@
             "data": {
               "disable_ssl_verify": "Schakel SSL -verificatie uit",
               "enable_firmware_update": "Ondersteuning van firmware -updates inschakelen",
-              "register_cards": "Voeg de Bambu Lab-kaarten toe aan de dashboardbronnen (ze blijven staan ​​zolang een printer dit aan heeft):"
+              "register_cards": "Voeg de Bambu Lab-kaarten toe aan de dashboardbronnen (ze blijven staan ​​zolang een printer dit aan heeft):",
+              "slicer_key": "Privésleutel van slicer (optioneel):",
+              "slicer_cert": "Slicer-certificaat (optioneel):",
+              "slicer_crl": "Slicer-CRL (optioneel):"
             }
           }
         }
@@ -249,7 +258,10 @@
             "data": {
               "disable_ssl_verify": "Schakel SSL -verificatie uit",
               "enable_firmware_update": "Ondersteuning van firmware -updates inschakelen",
-              "register_cards": "Voeg de Bambu Lab-kaarten toe aan de dashboardbronnen (ze blijven staan ​​zolang een printer dit aan heeft):"
+              "register_cards": "Voeg de Bambu Lab-kaarten toe aan de dashboardbronnen (ze blijven staan ​​zolang een printer dit aan heeft):",
+              "slicer_key": "Privésleutel van slicer (optioneel):",
+              "slicer_cert": "Slicer-certificaat (optioneel):",
+              "slicer_crl": "Slicer-CRL (optioneel):"
             }
           }
         }

@@ -97,7 +97,7 @@ async def async_setup_entry(
     if coordinator.get_model().air_purifier.ready:
         async_add_entities([BambuLabAirPurifierFan(coordinator)])
     # Fans work in hybrid mode so we don't need to block entities on that.
-    if not coordinator.get_model().print_fun.mqtt_signature_required:
+    if not coordinator.get_model().print_fun.mqtt_control_blocked:
         for description in FANS:
             if description.exists_fn(coordinator):
                 async_add_entities([BambuLabFan(coordinator, description, entry)])
@@ -205,7 +205,7 @@ class BambuLabAirPurifierFan(AirPurifierEntity, FanEntity):
 
     @property
     def supported_features(self) -> FanEntityFeature:
-        if self.coordinator.get_model().print_fun.mqtt_signature_required:
+        if self.coordinator.get_model().print_fun.mqtt_control_blocked:
             return FanEntityFeature(0)
         return (
             FanEntityFeature.PRESET_MODE
@@ -233,7 +233,7 @@ class BambuLabAirPurifierFan(AirPurifierEntity, FanEntity):
         }
 
     def _set_mode(self, mode: str) -> None:
-        if self.coordinator.get_model().print_fun.mqtt_signature_required:
+        if self.coordinator.get_model().print_fun.mqtt_control_blocked:
             raise HomeAssistantError(
                 "Air purifier control requires unsigned MQTT commands"
             )

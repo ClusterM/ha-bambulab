@@ -99,7 +99,10 @@
             "data": {
               "disable_ssl_verify": "Desactiva la verificació SSL",
               "enable_firmware_update": "Activa l'assistència d'actualització del firmware",
-              "register_cards": "Afegiu les targetes Bambu Lab als recursos del tauler (es queden mentre qualsevol impressora ho tingui activada):"
+              "register_cards": "Afegiu les targetes Bambu Lab als recursos del tauler (es queden mentre qualsevol impressora ho tingui activada):",
+              "slicer_key": "Clau privada del slicer (opcional):",
+              "slicer_cert": "Certificat del slicer (opcional):",
+              "slicer_crl": "CRL del slicer (opcional):"
             }
           }
         }
@@ -123,7 +126,10 @@
             "data": {
               "disable_ssl_verify": "Desactiva la verificació SSL",
               "enable_firmware_update": "Activa l'assistència d'actualització del firmware",
-              "register_cards": "Afegiu les targetes Bambu Lab als recursos del tauler (es queden mentre qualsevol impressora ho tingui activada):"
+              "register_cards": "Afegiu les targetes Bambu Lab als recursos del tauler (es queden mentre qualsevol impressora ho tingui activada):",
+              "slicer_key": "Clau privada del slicer (opcional):",
+              "slicer_cert": "Certificat del slicer (opcional):",
+              "slicer_crl": "CRL del slicer (opcional):"
             }
           }
         }
@@ -226,7 +232,10 @@
             "data": {
               "disable_ssl_verify": "Desactiva la verificació SSL",
               "enable_firmware_update": "Activa l'assistència d'actualització del firmware",
-              "register_cards": "Afegiu les targetes Bambu Lab als recursos del tauler (es queden mentre qualsevol impressora ho tingui activada):"
+              "register_cards": "Afegiu les targetes Bambu Lab als recursos del tauler (es queden mentre qualsevol impressora ho tingui activada):",
+              "slicer_key": "Clau privada del slicer (opcional):",
+              "slicer_cert": "Certificat del slicer (opcional):",
+              "slicer_crl": "CRL del slicer (opcional):"
             }
           }
         }
@@ -249,7 +258,10 @@
             "data": {
               "disable_ssl_verify": "Desactiva la verificació SSL",
               "enable_firmware_update": "Activa l'assistència d'actualització del firmware",
-              "register_cards": "Afegiu les targetes Bambu Lab als recursos del tauler (es queden mentre qualsevol impressora ho tingui activada):"
+              "register_cards": "Afegiu les targetes Bambu Lab als recursos del tauler (es queden mentre qualsevol impressora ho tingui activada):",
+              "slicer_key": "Clau privada del slicer (opcional):",
+              "slicer_cert": "Certificat del slicer (opcional):",
+              "slicer_crl": "CRL del slicer (opcional):"
             }
           }
         }
