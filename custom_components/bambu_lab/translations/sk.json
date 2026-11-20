@@ -97,7 +97,10 @@
             "data": {
               "disable_ssl_verify": "Zakázať overenie SSL",
               "enable_firmware_update": "Povoľte podporu aktualizácie firmvéru",
-              "register_cards": "Pridajte karty Bambu Lab do zdrojov dashboardu (zostanú, kým je zapnutá akákoľvek tlačiareň):"
+              "register_cards": "Pridajte karty Bambu Lab do zdrojov dashboardu (zostanú, kým je zapnutá akákoľvek tlačiareň):",
+              "slicer_key": "Súkromný kľúč slicera (voliteľné):",
+              "slicer_cert": "Certifikát slicera (voliteľné):",
+              "slicer_crl": "CRL slicera (voliteľné):"
             }
           }
         }
@@ -121,7 +124,10 @@
             "data": {
               "disable_ssl_verify": "Zakázať overenie SSL",
               "enable_firmware_update": "Povoľte podporu aktualizácie firmvéru",
-              "register_cards": "Pridajte karty Bambu Lab do zdrojov dashboardu (zostanú, kým je zapnutá akákoľvek tlačiareň):"
+              "register_cards": "Pridajte karty Bambu Lab do zdrojov dashboardu (zostanú, kým je zapnutá akákoľvek tlačiareň):",
+              "slicer_key": "Súkromný kľúč slicera (voliteľné):",
+              "slicer_cert": "Certifikát slicera (voliteľné):",
+              "slicer_crl": "CRL slicera (voliteľné):"
             }
           }
         }
@@ -220,7 +226,10 @@
             "data": {
               "disable_ssl_verify": "Zakázať overenie SSL",
               "enable_firmware_update": "Povoľte podporu aktualizácie firmvéru",
-              "register_cards": "Pridajte karty Bambu Lab do zdrojov dashboardu (zostanú, kým je zapnutá akákoľvek tlačiareň):"
+              "register_cards": "Pridajte karty Bambu Lab do zdrojov dashboardu (zostanú, kým je zapnutá akákoľvek tlačiareň):",
+              "slicer_key": "Súkromný kľúč slicera (voliteľné):",
+              "slicer_cert": "Certifikát slicera (voliteľné):",
+              "slicer_crl": "CRL slicera (voliteľné):"
             }
           }
         }
@@ -243,7 +252,10 @@
             "data": {
               "disable_ssl_verify": "Zakázať overenie SSL",
               "enable_firmware_update": "Povoľte podporu aktualizácie firmvéru",
-              "register_cards": "Pridajte karty Bambu Lab do zdrojov dashboardu (zostanú, kým je zapnutá akákoľvek tlačiareň):"
+              "register_cards": "Pridajte karty Bambu Lab do zdrojov dashboardu (zostanú, kým je zapnutá akákoľvek tlačiareň):",
+              "slicer_key": "Súkromný kľúč slicera (voliteľné):",
+              "slicer_cert": "Certifikát slicera (voliteľné):",
+              "slicer_crl": "CRL slicera (voliteľné):"
             }
           }
         }

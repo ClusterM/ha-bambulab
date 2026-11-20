@@ -97,7 +97,10 @@
             "data": {
               "disable_ssl_verify": "Desativar verificação SSL",
               "enable_firmware_update": "Ativar suporte para atualização de firmware",
-              "register_cards": "Adicione os cartões Bambu Lab aos recursos do painel (eles permanecem enquanto qualquer impressora estiver ligada):"
+              "register_cards": "Adicione os cartões Bambu Lab aos recursos do painel (eles permanecem enquanto qualquer impressora estiver ligada):",
+              "slicer_key": "Chave privada do slicer (opcional):",
+              "slicer_cert": "Certificado do slicer (opcional):",
+              "slicer_crl": "CRL do slicer (opcional):"
             }
           }
         }
@@ -121,7 +124,10 @@
             "data": {
               "disable_ssl_verify": "Desativar verificação SSL",
               "enable_firmware_update": "Ativar suporte para atualização de firmware",
-              "register_cards": "Adicione os cartões Bambu Lab aos recursos do painel (eles permanecem enquanto qualquer impressora estiver ligada):"
+              "register_cards": "Adicione os cartões Bambu Lab aos recursos do painel (eles permanecem enquanto qualquer impressora estiver ligada):",
+              "slicer_key": "Chave privada do slicer (opcional):",
+              "slicer_cert": "Certificado do slicer (opcional):",
+              "slicer_crl": "CRL do slicer (opcional):"
             }
           }
         }
@@ -220,7 +226,10 @@
             "data": {
               "disable_ssl_verify": "Desativar verificação SSL",
               "enable_firmware_update": "Ativar suporte para atualização de firmware",
-              "register_cards": "Adicione os cartões Bambu Lab aos recursos do painel (eles permanecem enquanto qualquer impressora estiver ligada):"
+              "register_cards": "Adicione os cartões Bambu Lab aos recursos do painel (eles permanecem enquanto qualquer impressora estiver ligada):",
+              "slicer_key": "Chave privada do slicer (opcional):",
+              "slicer_cert": "Certificado do slicer (opcional):",
+              "slicer_crl": "CRL do slicer (opcional):"
             }
           }
         }
@@ -243,7 +252,10 @@
             "data": {
               "disable_ssl_verify": "Desativar verificação SSL",
               "enable_firmware_update": "Ativar suporte para atualização de firmware",
-              "register_cards": "Adicione os cartões Bambu Lab aos recursos do painel (eles permanecem enquanto qualquer impressora estiver ligada):"
+              "register_cards": "Adicione os cartões Bambu Lab aos recursos do painel (eles permanecem enquanto qualquer impressora estiver ligada):",
+              "slicer_key": "Chave privada do slicer (opcional):",
+              "slicer_cert": "Certificado do slicer (opcional):",
+              "slicer_crl": "CRL do slicer (opcional):"
             }
           }
         }

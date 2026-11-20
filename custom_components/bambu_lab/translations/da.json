@@ -97,7 +97,10 @@
             "data": {
               "disable_ssl_verify": "Deaktiver SSL -verifikation",
               "enable_firmware_update": "Aktivér firmwareopdateringsstøtte",
-              "register_cards": "Tilføj Bambu Lab-kortene til dashboard-ressourcerne (de bliver, mens enhver printer har dette tændt):"
+              "register_cards": "Tilføj Bambu Lab-kortene til dashboard-ressourcerne (de bliver, mens enhver printer har dette tændt):",
+              "slicer_key": "Slicer privat nøgle (valgfrit):",
+              "slicer_cert": "Slicer-certifikat (valgfrit):",
+              "slicer_crl": "Slicer-CRL (valgfrit):"
             }
           }
         }
@@ -121,7 +124,10 @@
             "data": {
               "disable_ssl_verify": "Deaktiver SSL -verifikation",
               "enable_firmware_update": "Aktivér firmwareopdateringsstøtte",
-              "register_cards": "Tilføj Bambu Lab-kortene til dashboard-ressourcerne (de bliver, mens enhver printer har dette tændt):"
+              "register_cards": "Tilføj Bambu Lab-kortene til dashboard-ressourcerne (de bliver, mens enhver printer har dette tændt):",
+              "slicer_key": "Slicer privat nøgle (valgfrit):",
+              "slicer_cert": "Slicer-certifikat (valgfrit):",
+              "slicer_crl": "Slicer-CRL (valgfrit):"
             }
           }
         }
@@ -220,7 +226,10 @@
             "data": {
               "disable_ssl_verify": "Deaktiver SSL -verifikation",
               "enable_firmware_update": "Aktivér firmwareopdateringsstøtte",
-              "register_cards": "Tilføj Bambu Lab-kortene til dashboard-ressourcerne (de bliver, mens enhver printer har dette tændt):"
+              "register_cards": "Tilføj Bambu Lab-kortene til dashboard-ressourcerne (de bliver, mens enhver printer har dette tændt):",
+              "slicer_key": "Slicer privat nøgle (valgfrit):",
+              "slicer_cert": "Slicer-certifikat (valgfrit):",
+              "slicer_crl": "Slicer-CRL (valgfrit):"
             }
           }
         }
@@ -243,7 +252,10 @@
             "data": {
               "disable_ssl_verify": "Deaktiver SSL -verifikation",
               "enable_firmware_update": "Aktivér firmwareopdateringsstøtte",
-              "register_cards": "Tilføj Bambu Lab-kortene til dashboard-ressourcerne (de bliver, mens enhver printer har dette tændt):"
+              "register_cards": "Tilføj Bambu Lab-kortene til dashboard-ressourcerne (de bliver, mens enhver printer har dette tændt):",
+              "slicer_key": "Slicer privat nøgle (valgfrit):",
+              "slicer_cert": "Slicer-certifikat (valgfrit):",
+              "slicer_crl": "Slicer-CRL (valgfrit):"
             }
           }
         }
