@@ -61,6 +61,7 @@ from .pybambu.const import (
     Features,
     Printers,
 )
+from .pybambu.filament_usage import EXTERNAL_SPOOL_TRAY, SECOND_EXTERNAL_SPOOL_TRAY
 from .pybambu.utils import get_filament_name
 
 
@@ -99,6 +100,31 @@ SWAPTEK_FAN_ENTITY_KEYS = {
     "aux_fan_speed": "right_aux_fan_speed",
     "secondary_aux_fan_speed": "left_aux_fan_speed",
 }
+
+
+def _flat_tray_for_ams(
+    coordinator: BambuDataUpdateCoordinator, ams_index: int, tray_index: int
+) -> int:
+    ams = coordinator.get_model().ams.data.get(ams_index)
+    if ams is not None and ams.model == "AMS HT":
+        return ams_index
+    return ams_index * 4 + tray_index
+
+
+def _tray_print_job_attributes(
+    coordinator: BambuDataUpdateCoordinator, flat_tray: int
+) -> dict:
+    if not coordinator.client.ftp_enabled:
+        return {}
+    print_job = coordinator.get_model().print_job
+    usage = print_job.get_tray_print_usage(flat_tray)
+    planned = print_job.get_tray_print_planned(flat_tray)
+    return {
+        "print_usage_mass_g": round(usage.mass_g, 4),
+        "print_usage_length_mm": round(usage.length_mm, 2),
+        "print_planned_mass_g": round(planned.mass_g, 4),
+        "print_planned_length_mm": round(planned.length_mm, 2),
+    }
 
 
 @dataclass
@@ -1231,6 +1257,10 @@ VIRTUAL_TRAY_SENSORS: tuple[BambuLabSensorEntityDescription, ...] = (
         ),
         extra_attributes=lambda self: _external_spool_attributes(
             self.coordinator.get_model(), self.index
+        )
+        | _tray_print_job_attributes(
+            self.coordinator,
+            SECOND_EXTERNAL_SPOOL_TRAY if self.index else EXTERNAL_SPOOL_TRAY,
         ),
     ),
 )
@@ -1427,6 +1457,10 @@ def _tray_sensor(
         ),
         extra_attributes=lambda self: _ams_tray_attributes(
             self.coordinator.get_model(), self.index, tray_index, display_number
+        )
+        | _tray_print_job_attributes(
+            self.coordinator,
+            _flat_tray_for_ams(self.coordinator, self.index, tray_index),
         ),
         exists_fn=lambda coordinator, index, idx=tray_index: (
             idx < len(coordinator.get_model().ams.data[index].tray)

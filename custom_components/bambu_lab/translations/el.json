@@ -12,7 +12,8 @@
       "event_printer_missing_sdcard": "Λείπει κάρτα SD",
       "event_timelapse_downloaded": "Έγινε λήψη του Timelapse",
       "event_print_layer_changed": "Το επίπεδο εκτύπωσης άλλαξε",
-      "event_active_tray_changed": "Ο ενεργός δίσκος άλλαξε"
+      "event_active_tray_changed": "Ο ενεργός δίσκος άλλαξε",
+      "event_filament_used": "Χρησιμοποιημένο νήμα"
     }
   },
   "config": {
@@ -823,6 +824,18 @@
           },
           "in_extruder": {
             "name": "Σε εξωθητήρα"
+          },
+          "print_usage_mass_g": {
+            "name": "Μάζα που χρησιμοποιήθηκε στην εκτύπωση"
+          },
+          "print_usage_length_mm": {
+            "name": "Μήκος που χρησιμοποιήθηκε στην εκτύπωση"
+          },
+          "print_planned_mass_g": {
+            "name": "Προγραμματισμένη μάζα εκτύπωσης"
+          },
+          "print_planned_length_mm": {
+            "name": "Προγραμματισμένο μήκος εκτύπωσης"
           }
         }
       },
@@ -894,6 +907,18 @@
           },
           "in_extruder": {
             "name": "Σε εξωθητήρα"
+          },
+          "print_usage_mass_g": {
+            "name": "Μάζα που χρησιμοποιήθηκε στην εκτύπωση"
+          },
+          "print_usage_length_mm": {
+            "name": "Μήκος που χρησιμοποιήθηκε στην εκτύπωση"
+          },
+          "print_planned_mass_g": {
+            "name": "Προγραμματισμένη μάζα εκτύπωσης"
+          },
+          "print_planned_length_mm": {
+            "name": "Προγραμματισμένο μήκος εκτύπωσης"
           }
         }
       },

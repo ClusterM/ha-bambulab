@@ -12,7 +12,8 @@
       "event_printer_missing_sdcard": "Carte SD manquante",
       "event_timelapse_downloaded": "Timelapse téléchargé",
       "event_print_layer_changed": "Calque d'impression modifié",
-      "event_active_tray_changed": "Bac actif changé"
+      "event_active_tray_changed": "Bac actif changé",
+      "event_filament_used": "Filament utilisé"
     }
   },
   "config": {
@@ -851,6 +852,18 @@
           },
           "in_extruder": {
             "name": "Dans l'extrudeuse"
+          },
+          "print_usage_mass_g": {
+            "name": "Masse utilisée pour l’impression"
+          },
+          "print_usage_length_mm": {
+            "name": "Longueur utilisée pour l’impression"
+          },
+          "print_planned_mass_g": {
+            "name": "Masse prévue pour l’impression"
+          },
+          "print_planned_length_mm": {
+            "name": "Longueur prévue pour l’impression"
           }
         }
       },
@@ -922,6 +935,18 @@
           },
           "in_extruder": {
             "name": "Dans l'extrudeuse"
+          },
+          "print_usage_mass_g": {
+            "name": "Masse utilisée pour l’impression"
+          },
+          "print_usage_length_mm": {
+            "name": "Longueur utilisée pour l’impression"
+          },
+          "print_planned_mass_g": {
+            "name": "Masse prévue pour l’impression"
+          },
+          "print_planned_length_mm": {
+            "name": "Longueur prévue pour l’impression"
           }
         }
       },

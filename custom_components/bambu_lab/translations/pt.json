@@ -12,7 +12,8 @@
       "event_printer_missing_sdcard": "Cartão SD ausente",
       "event_timelapse_downloaded": "Lapso de tempo baixado",
       "event_print_layer_changed": "Camada de impressão alterada",
-      "event_active_tray_changed": "Bandeja ativa alterada"
+      "event_active_tray_changed": "Bandeja ativa alterada",
+      "event_filament_used": "Filamento utilizado"
     }
   },
   "config": {
@@ -911,6 +912,18 @@
           },
           "in_extruder": {
             "name": "Na extrusora"
+          },
+          "print_usage_mass_g": {
+            "name": "Massa utilizada na impressão"
+          },
+          "print_usage_length_mm": {
+            "name": "Comprimento utilizado na impressão"
+          },
+          "print_planned_mass_g": {
+            "name": "Massa planeada da impressão"
+          },
+          "print_planned_length_mm": {
+            "name": "Comprimento planeado da impressão"
           }
         }
       },
@@ -982,6 +995,18 @@
           },
           "in_extruder": {
             "name": "Na extrusora"
+          },
+          "print_usage_mass_g": {
+            "name": "Massa utilizada na impressão"
+          },
+          "print_usage_length_mm": {
+            "name": "Comprimento utilizado na impressão"
+          },
+          "print_planned_mass_g": {
+            "name": "Massa planeada da impressão"
+          },
+          "print_planned_length_mm": {
+            "name": "Comprimento planeado da impressão"
           }
         }
       },

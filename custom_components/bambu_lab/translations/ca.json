@@ -12,7 +12,8 @@
       "event_printer_missing_sdcard": "Falta la targeta SD",
       "event_timelapse_downloaded": "Timelapse descarregat",
       "event_print_layer_changed": "S'ha canviat la capa d'impressió",
-      "event_active_tray_changed": "S'ha canviat la safata activa"
+      "event_active_tray_changed": "S'ha canviat la safata activa",
+      "event_filament_used": "Filament utilitzat"
     }
   },
   "config": {
@@ -823,6 +824,18 @@
           },
           "in_extruder": {
             "name": "En extrusora"
+          },
+          "print_usage_mass_g": {
+            "name": "Massa utilitzada en la impressió"
+          },
+          "print_usage_length_mm": {
+            "name": "Longitud utilitzada en la impressió"
+          },
+          "print_planned_mass_g": {
+            "name": "Massa planificada de la impressió"
+          },
+          "print_planned_length_mm": {
+            "name": "Longitud planificada de la impressió"
           }
         }
       },
@@ -894,6 +907,18 @@
           },
           "in_extruder": {
             "name": "En extrusora"
+          },
+          "print_usage_mass_g": {
+            "name": "Massa utilitzada en la impressió"
+          },
+          "print_usage_length_mm": {
+            "name": "Longitud utilitzada en la impressió"
+          },
+          "print_planned_mass_g": {
+            "name": "Massa planificada de la impressió"
+          },
+          "print_planned_length_mm": {
+            "name": "Longitud planificada de la impressió"
           }
         }
       },

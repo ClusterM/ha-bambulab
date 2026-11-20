@@ -12,7 +12,8 @@
       "event_printer_missing_sdcard": "Scheda SD mancante",
       "event_timelapse_downloaded": "Timelapse scaricato",
       "event_print_layer_changed": "Il livello di stampa è cambiato",
-      "event_active_tray_changed": "Il vassoio attivo è stato modificato"
+      "event_active_tray_changed": "Il vassoio attivo è stato modificato",
+      "event_filament_used": "Filamento utilizzato"
     }
   },
   "config": {
@@ -823,6 +824,18 @@
           },
           "in_extruder": {
             "name": "Nell'estrusore"
+          },
+          "print_usage_mass_g": {
+            "name": "Massa utilizzata per la stampa"
+          },
+          "print_usage_length_mm": {
+            "name": "Lunghezza utilizzata per la stampa"
+          },
+          "print_planned_mass_g": {
+            "name": "Massa pianificata per la stampa"
+          },
+          "print_planned_length_mm": {
+            "name": "Lunghezza pianificata per la stampa"
           }
         }
       },
@@ -894,6 +907,18 @@
           },
           "in_extruder": {
             "name": "Nell'estrusore"
+          },
+          "print_usage_mass_g": {
+            "name": "Massa utilizzata per la stampa"
+          },
+          "print_usage_length_mm": {
+            "name": "Lunghezza utilizzata per la stampa"
+          },
+          "print_planned_mass_g": {
+            "name": "Massa pianificata per la stampa"
+          },
+          "print_planned_length_mm": {
+            "name": "Lunghezza pianificata per la stampa"
           }
         }
       },
