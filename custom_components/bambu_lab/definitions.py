@@ -48,21 +48,23 @@ from .const import (
 )
 from .coordinator import BambuDataUpdateCoordinator
 from .pybambu.const import (
-    PRINT_TYPE_OPTIONS,
-    SPEED_PROFILE,
-    CURRENT_STAGE_OPTIONS,
-    AMS_STATUS_OPTIONS,
-    GCODE_STATE_OPTIONS,
-    SDCARD_STATUS,
     AIRDUCT_MODES,
     AMS_CONNECTED_NOZZLES,
+    AMS_STATUS_OPTIONS,
+    CURRENT_STAGE_OPTIONS,
+    GCODE_STATE_OPTIONS,
+    PRINT_TYPE_OPTIONS,
+    RACK_AMS_SLOT_COUNT,
+    SDCARD_STATUS,
+    SPEED_PROFILE,
+    SWAPTEK_TOOL_COUNT,
     FansEnum,
     Features,
     Printers,
-    RACK_AMS_SLOT_COUNT,
-    SWAPTEK_TOOL_COUNT,
 )
+from .pybambu.filament_usage import EXTERNAL_SPOOL_TRAY, SECOND_EXTERNAL_SPOOL_TRAY
 from .pybambu.utils import get_filament_name
+
 
 def fan_to_percent(speed):
     percentage = (int(speed) / 15) * 100
@@ -95,6 +97,32 @@ SWAPTEK_FAN_ENTITY_KEYS = {
     "aux_fan_speed": "right_aux_fan_speed",
     "secondary_aux_fan_speed": "left_aux_fan_speed",
 }
+
+
+def _flat_tray_for_ams(
+    coordinator: BambuDataUpdateCoordinator, ams_index: int, tray_index: int
+) -> int:
+    ams = coordinator.get_model().ams.data.get(ams_index)
+    if ams is not None and ams.model == "AMS HT":
+        return ams_index
+    return ams_index * 4 + tray_index
+
+
+def _tray_print_job_attributes(
+    coordinator: BambuDataUpdateCoordinator, flat_tray: int
+) -> dict:
+    if not coordinator.client.ftp_enabled:
+        return {}
+    print_job = coordinator.get_model().print_job
+    usage = print_job.get_tray_print_usage(flat_tray)
+    planned = print_job.get_tray_print_planned(flat_tray)
+    return {
+        "print_usage_mass_g": round(usage.mass_g, 4),
+        "print_usage_length_mm": round(usage.length_mm, 2),
+        "print_planned_mass_g": round(planned.mass_g, 4),
+        "print_planned_length_mm": round(planned.length_mm, 2),
+    }
+
 
 @dataclass
 class BambuLabUpdateEntityDescription(UpdateEntityDescription):
@@ -958,33 +986,63 @@ VIRTUAL_TRAY_SENSORS: tuple[BambuLabSensorEntityDescription, ...] = (
         key="external_spool",
         translation_key="external_spool",
         icon="mdi:printer-3d-nozzle",
-        value_fn=lambda self: self.coordinator.get_model().external_spool[self.index].name,
-        extra_attributes=lambda self:
-        {
+        value_fn=lambda self: (
+            self.coordinator.get_model().external_spool[self.index].name
+        ),
+        extra_attributes=lambda self: {
             "active": self.coordinator.get_model().external_spool[self.index].active,
-            "bed_temp": self.coordinator.get_model().external_spool[self.index].bed_temp,
+            "bed_temp": self.coordinator.get_model()
+            .external_spool[self.index]
+            .bed_temp,
             "color": f"#{self.coordinator.get_model().external_spool[self.index].color}",
-            "color_name": self.coordinator.get_model().external_spool[self.index].color_name,
-            "cols": [f"#{c}" for c in self.coordinator.get_model().external_spool[self.index].cols],
+            "color_name": self.coordinator.get_model()
+            .external_spool[self.index]
+            .color_name,
+            "cols": [
+                f"#{c}"
+                for c in self.coordinator.get_model().external_spool[self.index].cols
+            ],
             "ctype": self.coordinator.get_model().external_spool[self.index].ctype,
-            "dry_temp": self.coordinator.get_model().external_spool[self.index].dry_temp,
-            "dry_time": self.coordinator.get_model().external_spool[self.index].dry_time,
+            "dry_temp": self.coordinator.get_model()
+            .external_spool[self.index]
+            .dry_temp,
+            "dry_time": self.coordinator.get_model()
+            .external_spool[self.index]
+            .dry_time,
             "empty": self.coordinator.get_model().external_spool[self.index].empty,
             "unknown": self.coordinator.get_model().external_spool[self.index].unknown,
             "state": self.coordinator.get_model().external_spool[self.index].state,
             "filament_id": self.coordinator.get_model().external_spool[self.index].idx,
-            **({"k_value": self.coordinator.get_model().external_spool[self.index].k} if self.coordinator.get_model().supports_feature(Features.K_VALUE) else {}),
-            "tray_weight": self.coordinator.get_model().external_spool[self.index].tray_weight,
+            **(
+                {"k_value": self.coordinator.get_model().external_spool[self.index].k}
+                if self.coordinator.get_model().supports_feature(Features.K_VALUE)
+                else {}
+            ),
+            "tray_weight": self.coordinator.get_model()
+            .external_spool[self.index]
+            .tray_weight,
             "name": self.coordinator.get_model().external_spool[self.index].name,
-            "nozzle_temp_min": self.coordinator.get_model().external_spool[self.index].nozzle_temp_min,
-            "nozzle_temp_max": self.coordinator.get_model().external_spool[self.index].nozzle_temp_max,
+            "nozzle_temp_min": self.coordinator.get_model()
+            .external_spool[self.index]
+            .nozzle_temp_min,
+            "nozzle_temp_max": self.coordinator.get_model()
+            .external_spool[self.index]
+            .nozzle_temp_max,
             "remain": self.coordinator.get_model().external_spool[self.index].remain,
-            "remain_enabled": self.coordinator.get_model().external_spool[self.index].remain_enabled,
+            "remain_enabled": self.coordinator.get_model()
+            .external_spool[self.index]
+            .remain_enabled,
             "tag_uid": self.coordinator.get_model().external_spool[self.index].tag_uid,
-            "tray_uuid": self.coordinator.get_model().external_spool[self.index].tray_uuid,
+            "tray_uuid": self.coordinator.get_model()
+            .external_spool[self.index]
+            .tray_uuid,
             "type": _get_display_filament_type(
                 self.coordinator.get_model().external_spool[self.index].idx,
                 self.coordinator.get_model().external_spool[self.index].type,
+            ),
+            **_tray_print_job_attributes(
+                self.coordinator,
+                SECOND_EXTERNAL_SPOOL_TRAY if self.index else EXTERNAL_SPOOL_TRAY,
             ),
         },
     ),
@@ -1102,39 +1160,106 @@ def _tray_sensor(tray_index: int, display_number: int) -> BambuLabAMSSensorEntit
         translation_key="tray",
         translation_placeholders={"tray_number": str(display_number)},
         icon="mdi:printer-3d-nozzle",
-        value_fn=lambda self, idx=tray_index: self.coordinator.get_model().ams.data[self.index].tray[idx].name,
-        extra_attributes=lambda self, idx=tray_index, dnum=display_number:
-        {
+        value_fn=lambda self, idx=tray_index: (
+            self.coordinator.get_model().ams.data[self.index].tray[idx].name
+        ),
+        extra_attributes=lambda self, idx=tray_index, dnum=display_number: {
             "slot": dnum,
-            "filament_diameter": self.coordinator.get_model().ams.data[self.index].tray[idx].filament_diameter,
-            "remaining_weight_g": self.coordinator.get_model().ams.data[self.index].tray[idx].remaining_weight_g,
-            "active": self.coordinator.get_model().ams.data[self.index].tray[idx].active,
-            "bed_temp": self.coordinator.get_model().ams.data[self.index].tray[idx].bed_temp,
+            "filament_diameter": self.coordinator.get_model()
+            .ams.data[self.index]
+            .tray[idx]
+            .filament_diameter,
+            "remaining_weight_g": self.coordinator.get_model()
+            .ams.data[self.index]
+            .tray[idx]
+            .remaining_weight_g,
+            "active": self.coordinator.get_model()
+            .ams.data[self.index]
+            .tray[idx]
+            .active,
+            "bed_temp": self.coordinator.get_model()
+            .ams.data[self.index]
+            .tray[idx]
+            .bed_temp,
             "color": f"#{self.coordinator.get_model().ams.data[self.index].tray[idx].color}",
-            "color_name": self.coordinator.get_model().ams.data[self.index].tray[idx].color_name,
-            "cols": [f"#{c}" for c in self.coordinator.get_model().ams.data[self.index].tray[idx].cols],
+            "color_name": self.coordinator.get_model()
+            .ams.data[self.index]
+            .tray[idx]
+            .color_name,
+            "cols": [
+                f"#{c}"
+                for c in self.coordinator.get_model()
+                .ams.data[self.index]
+                .tray[idx]
+                .cols
+            ],
             "ctype": self.coordinator.get_model().ams.data[self.index].tray[idx].ctype,
-            "dry_temp": self.coordinator.get_model().ams.data[self.index].tray[idx].dry_temp,
-            "dry_time": self.coordinator.get_model().ams.data[self.index].tray[idx].dry_time,
+            "dry_temp": self.coordinator.get_model()
+            .ams.data[self.index]
+            .tray[idx]
+            .dry_temp,
+            "dry_time": self.coordinator.get_model()
+            .ams.data[self.index]
+            .tray[idx]
+            .dry_time,
             "empty": self.coordinator.get_model().ams.data[self.index].tray[idx].empty,
-            "unknown": self.coordinator.get_model().ams.data[self.index].tray[idx].unknown,
+            "unknown": self.coordinator.get_model()
+            .ams.data[self.index]
+            .tray[idx]
+            .unknown,
             "state": self.coordinator.get_model().ams.data[self.index].tray[idx].state,
-            "filament_id": self.coordinator.get_model().ams.data[self.index].tray[idx].idx,
-            **({"k_value": self.coordinator.get_model().ams.data[self.index].tray[idx].k} if self.coordinator.get_model().supports_feature(Features.K_VALUE) else {}),
-            "tray_weight": self.coordinator.get_model().ams.data[self.index].tray[idx].tray_weight,
+            "filament_id": self.coordinator.get_model()
+            .ams.data[self.index]
+            .tray[idx]
+            .idx,
+            **(
+                {
+                    "k_value": self.coordinator.get_model()
+                    .ams.data[self.index]
+                    .tray[idx]
+                    .k
+                }
+                if self.coordinator.get_model().supports_feature(Features.K_VALUE)
+                else {}
+            ),
+            "tray_weight": self.coordinator.get_model()
+            .ams.data[self.index]
+            .tray[idx]
+            .tray_weight,
             "name": self.coordinator.get_model().ams.data[self.index].tray[idx].name,
-            "nozzle_temp_min": self.coordinator.get_model().ams.data[self.index].tray[idx].nozzle_temp_min,
-            "nozzle_temp_max": self.coordinator.get_model().ams.data[self.index].tray[idx].nozzle_temp_max,
-            "remain": self.coordinator.get_model().ams.data[self.index].tray[idx].remain,
-            "remain_enabled": self.coordinator.get_model().ams.data[self.index].tray[idx].remain_enabled,
-            "tag_uid": self.coordinator.get_model().ams.data[self.index].tray[idx].tag_uid,
-            "tray_uuid": self.coordinator.get_model().ams.data[self.index].tray[idx].tray_uuid,
-            "type": _get_display_filament_type(
-                self.coordinator.get_model().ams.data[self.index].tray[idx].idx,
-                self.coordinator.get_model().ams.data[self.index].tray[idx].type,
+            "nozzle_temp_min": self.coordinator.get_model()
+            .ams.data[self.index]
+            .tray[idx]
+            .nozzle_temp_min,
+            "nozzle_temp_max": self.coordinator.get_model()
+            .ams.data[self.index]
+            .tray[idx]
+            .nozzle_temp_max,
+            "remain": self.coordinator.get_model()
+            .ams.data[self.index]
+            .tray[idx]
+            .remain,
+            "remain_enabled": self.coordinator.get_model()
+            .ams.data[self.index]
+            .tray[idx]
+            .remain_enabled,
+            "tag_uid": self.coordinator.get_model()
+            .ams.data[self.index]
+            .tray[idx]
+            .tag_uid,
+            "tray_uuid": self.coordinator.get_model()
+            .ams.data[self.index]
+            .tray[idx]
+            .tray_uuid,
+            "type": self.coordinator.get_model().ams.data[self.index].tray[idx].type,
+            **_tray_print_job_attributes(
+                self.coordinator,
+                _flat_tray_for_ams(self.coordinator, self.index, idx),
             ),
         },
-        exists_fn=lambda coordinator, index, idx=tray_index: idx < len(coordinator.get_model().ams.data[index].tray),
+        exists_fn=lambda coordinator, index, idx=tray_index: (
+            idx < len(coordinator.get_model().ams.data[index].tray)
+        ),
     )
 
 

@@ -11,7 +11,8 @@
       "event_printer_error_cleared": "HMS 错误已清除",
       "event_printer_missing_sdcard": "缺少 SD 卡",
       "event_timelapse_downloaded": "游戏中时光倒流下载",
-      "event_print_layer_changed": "打印层已更改"
+      "event_print_layer_changed": "打印层已更改",
+      "event_filament_used": "耗材已使用"
     }
   },
   "config": {
@@ -748,6 +749,18 @@
           "tray_weight": {
             "name": "耗材的最大重量"
           },
+          "print_usage_mass_g": {
+            "name": "打印已用重量"
+          },
+          "print_usage_length_mm": {
+            "name": "打印已用长度"
+          },
+          "print_planned_mass_g": {
+            "name": "打印计划重量"
+          },
+          "print_planned_length_mm": {
+            "name": "打印计划长度"
+          },
           "bed_temp": {
             "name": "床温"
           },
@@ -815,6 +828,18 @@
           },
           "tray_weight": {
             "name": "耗材的最大重量"
+          },
+          "print_usage_mass_g": {
+            "name": "打印已用重量"
+          },
+          "print_usage_length_mm": {
+            "name": "打印已用长度"
+          },
+          "print_planned_mass_g": {
+            "name": "打印计划重量"
+          },
+          "print_planned_length_mm": {
+            "name": "打印计划长度"
           },
           "bed_temp": {
             "name": "床温"

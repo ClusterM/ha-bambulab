@@ -6,74 +6,67 @@ import functools
 import os
 import re
 import time
-from pathlib import Path
 from datetime import datetime, timedelta
-from typing import Any, Optional, List, Dict
+from pathlib import Path
+from typing import Any
 
 from homeassistant import config_entries
 from homeassistant.config_entries import ConfigEntry
-from homeassistant.helpers import (
-    device_registry,
-    entity_registry
-)
+from homeassistant.const import EVENT_HOMEASSISTANT_STOP
+from homeassistant.core import Event, HomeAssistant, callback
+from homeassistant.helpers import device_registry, entity_registry, issue_registry
+from homeassistant.helpers import entity_registry as er
 from homeassistant.helpers.dispatcher import async_dispatcher_send
 from homeassistant.helpers.entity import DeviceInfo
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
-from homeassistant.core import Event, HomeAssistant, callback
-from homeassistant.const import (
-    EVENT_HOMEASSISTANT_STOP,
-    Platform
-)
-from homeassistant.helpers import issue_registry
-from homeassistant.helpers import entity_registry as er
 
 from .const import (
     BRAND,
+    CLEAR_FILE_CACHE_ALL,
+    CLEAR_FILE_CACHE_PRINTS,
+    CLEAR_FILE_CACHE_TIMELAPSE,
+    CLEAR_FILE_CACHE_TYPES,
     DOMAIN,
+    FILAMENT_DATA,
+    FILAMENT_INVENTORY_DATA,
     LOGGER,
     LOGGERFORHA,
-    Options,
     OPTION_NAME,
     PLATFORMS,
     SERVICE_CALL_EVENT,
     SERVICE_CALL_FUTURES,
     SERVICE_CALL_ID,
-    CLEAR_FILE_CACHE_ALL,
-    CLEAR_FILE_CACHE_PRINTS,
-    CLEAR_FILE_CACHE_TIMELAPSE,
-    CLEAR_FILE_CACHE_TYPES,
-    FILAMENT_DATA,
-    OPTION_FILAMENT_INVENTORY_INTERVAL,
-    DEFAULT_FILAMENT_INVENTORY_INTERVAL,
-    FILAMENT_INVENTORY_DATA,
+    Options,
 )
-
 from .file_cache import cache_root, legacy_cache_dir, migrate_legacy_cache
+from .makerworld import remove_legacy_makerworld_device
 from .pybambu import BambuClient
 from .pybambu.bambu_cloud import BambuCloud
-from .makerworld import remove_legacy_makerworld_device
-from .pybambu.utils import ams_tray_number_from_unique_id, build_print_project_file_command
-from .pybambu.models import FilamentInventory
+from .pybambu.commands import (
+    AMS_FILAMENT_DRYING_TEMPLATE,
+    AMS_FILAMENT_SETTING_TEMPLATE,
+    AMS_READ_RFID_GCODE,
+    AMS_READ_RFID_TEMPLATE,
+    DONE_LOAD_FILAMENT_TEMPLATE,
+    EXTRUDER_GCODE,
+    HOME_GCODE,
+    MOVE_AXIS_GCODE,
+    RETRY_LOAD_FILAMENT_TEMPLATE,
+    SEND_GCODE_TEMPLATE,
+    SKIP_OBJECTS_TEMPLATE,
+    SWITCH_AMS_TEMPLATE,
+)
 from .pybambu.const import (
-    AMS_MODELS,
     AMS_DRYING_MODELS,
+    AMS_MODELS,
     AMS_MODELS_AND_EXTERNAL_SPOOL,
     AMS_PLACEHOLDER_SERIALS,
     Features,
 )
-from .pybambu.commands import (
-    SEND_GCODE_TEMPLATE,
-    SKIP_OBJECTS_TEMPLATE,
-    MOVE_AXIS_GCODE,
-    HOME_GCODE,
-    EXTRUDER_GCODE,
-    SWITCH_AMS_TEMPLATE,
-    AMS_FILAMENT_SETTING_TEMPLATE,
-    AMS_READ_RFID_TEMPLATE,
-    AMS_READ_RFID_GCODE,
-    AMS_FILAMENT_DRYING_TEMPLATE,
-    RETRY_LOAD_FILAMENT_TEMPLATE,
-    DONE_LOAD_FILAMENT_TEMPLATE
+from .pybambu.filament_usage import EXTERNAL_SPOOL_TRAY, SECOND_EXTERNAL_SPOOL_TRAY
+from .pybambu.utils import (
+    ams_tray_number_from_unique_id,
+    build_print_project_file_command,
 )
 
 # How long unloading the integration waits for a reinitialization pass to stop, in seconds.
@@ -202,6 +195,7 @@ class BambuDataUpdateCoordinator(DataUpdateCoordinator):
             self._update_data()
 
         elif event == "event_printer_data_update":
+            self._emit_filament_used_events()
             self._update_data()
 
             # Check is usage hours change and persist to config entry if it did.
@@ -257,6 +251,7 @@ class BambuDataUpdateCoordinator(DataUpdateCoordinator):
         # event_print_canceled
         # event_print_failed
         elif 'event_print_' in event:
+            self._emit_filament_used_events()
             self.PublishDeviceTriggerEvent(event)
 
     async def listen(self):
@@ -994,6 +989,72 @@ class BambuDataUpdateCoordinator(DataUpdateCoordinator):
             LOGGER.debug(f"EVENT: print_error: {event_data}")
         self._hass.bus.async_fire(f"{DOMAIN}_event", event_data)
 
+    def _resolve_tray_entity_id(self, flat_tray: int) -> str | None:
+        model = self.get_model()
+        printer = model.info
+        ent_reg = entity_registry.async_get(self._hass)
+        device_type = self.config_entry.data["device_type"]
+        serial = printer.serial
+
+        if flat_tray in (EXTERNAL_SPOOL_TRAY, SECOND_EXTERNAL_SPOOL_TRAY):
+            spool_index = EXTERNAL_SPOOL_TRAY - flat_tray
+            if self.get_model().supports_feature(Features.DUAL_NOZZLES):
+                suffix = "2" if spool_index == 0 else ""
+            elif spool_index == 0:
+                suffix = ""
+            else:
+                return None
+            unique_id = f"{device_type}_{serial}_ExternalSpool{suffix}_external_spool"
+            for entry in ent_reg.entities.values():
+                if entry.unique_id == unique_id and entry.platform == DOMAIN:
+                    return entry.entity_id
+            return None
+
+        if flat_tray >= 128:
+            ams_index = flat_tray
+            tray_index = 0
+        else:
+            ams_index = flat_tray // 4
+            tray_index = flat_tray % 4
+
+        ams_instance = model.ams.data.get(ams_index)
+        if ams_instance is None:
+            return None
+
+        unique_id = (
+            f"{device_type}_{serial}_AMS_{ams_instance.serial}_tray_{tray_index + 1}"
+        )
+        for entry in ent_reg.entities.values():
+            if entry.unique_id == unique_id and entry.platform == DOMAIN:
+                return entry.entity_id
+        return None
+
+    def _emit_filament_used_events(self):
+        dev_reg = device_registry.async_get(self._hass)
+        hadevice = dev_reg.async_get_device(
+            identifiers={(DOMAIN, self.get_model().info.serial)}
+        )
+        if hadevice is None:
+            LOGGER.debug("_emit_filament_used_events: device not registered yet")
+            return
+
+        print_job = self.get_model().print_job
+        for filament_event in print_job.pop_filament_used_events():
+            entity_id = self._resolve_tray_entity_id(filament_event.tray_id)
+            event_data = {
+                "device_id": hadevice.id,
+                "name": self.config_entry.options.get("name", ""),
+                "type": "event_filament_used",
+                "entity_id": entity_id,
+                "tray_id": filament_event.tray_id,
+                "layer": filament_event.layer,
+                "mass_g": round(filament_event.mass_g, 4),
+                "length_mm": round(filament_event.length_mm, 2),
+                "filament_index": filament_event.filament_index,
+            }
+            LOGGER.debug(f"EVENT: filament_used: {event_data}")
+            self._hass.bus.async_fire(f"{DOMAIN}_event", event_data)
+
     def _update_device_info(self):
         if not self._updatedDevice:
             device = self.get_model()
@@ -1513,7 +1574,7 @@ class BambuDataUpdateCoordinator(DataUpdateCoordinator):
             LOGGER.error(f"Could not create file cache directory '{path}': {err}")
         return str(path)
 
-    async def get_cached_files(self, file_type: str) -> List[Dict[str, Any]]:
+    async def get_cached_files(self, file_type: str) -> list[dict[str, Any]]:
         """Get list of cached files with metadata."""
         cache_dir = self.get_file_cache_directory()
         if not cache_dir:
@@ -1606,7 +1667,7 @@ class BambuDataUpdateCoordinator(DataUpdateCoordinator):
         return files
 
     @staticmethod
-    def _cache_sidecar_extensions(file_type: str) -> List[str]:
+    def _cache_sidecar_extensions(file_type: str) -> list[str]:
         if file_type == 'prints':
             return ['.jpg', '.jpeg', '.png', '.slice_info.config', '.gcode']
         if file_type in ['gcode', 'timelapse']:
@@ -1614,7 +1675,7 @@ class BambuDataUpdateCoordinator(DataUpdateCoordinator):
         return []
 
     @staticmethod
-    def _cache_part_patterns(file_type: str) -> List[str]:
+    def _cache_part_patterns(file_type: str) -> list[str]:
         type_patterns = {
             'prints': ['*.3mf.part'],
             'gcode': ['*.gcode.part'],
@@ -1623,7 +1684,7 @@ class BambuDataUpdateCoordinator(DataUpdateCoordinator):
         return type_patterns.get(file_type, [])
 
     @staticmethod
-    def _cache_sidecar_paths(file_path: Path, file_type: str) -> List[Path]:
+    def _cache_sidecar_paths(file_path: Path, file_type: str) -> list[Path]:
         return [file_path.with_suffix(extension) for extension in BambuDataUpdateCoordinator._cache_sidecar_extensions(file_type)]
 
     async def delete_cached_file(self, relative_path: str) -> dict[str, Any]:
@@ -1675,7 +1736,7 @@ class BambuDataUpdateCoordinator(DataUpdateCoordinator):
         LOGGER.info("Deleted cached file %s (%d files)", file_path, deleted_count)
         return {"success": True, "deleted_count": deleted_count}
 
-    async def clear_file_cache(self, file_type: str = 'all') -> Dict[str, Any]:
+    async def clear_file_cache(self, file_type: str = "all") -> dict[str, Any]:
         """Clear the file cache."""
         cache_dir = self.get_file_cache_directory()
         if not cache_dir or not os.path.exists(cache_dir):

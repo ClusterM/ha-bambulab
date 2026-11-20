@@ -11,7 +11,8 @@
       "event_printer_error_cleared": "Error d'HMS esborrat",
       "event_printer_missing_sdcard": "Falta la targeta SD",
       "event_timelapse_downloaded": "Timelapse descarregat",
-      "event_print_layer_changed": "S'ha canviat la capa d'impressió"
+      "event_print_layer_changed": "S'ha canviat la capa d'impressió",
+      "event_filament_used": "Filament utilitzat"
     }
   },
   "config": {
@@ -748,6 +749,18 @@
           "tray_weight": {
             "name": "Pes màxim de filament"
           },
+          "print_usage_mass_g": {
+            "name": "Massa utilitzada en la impressió"
+          },
+          "print_usage_length_mm": {
+            "name": "Longitud utilitzada en la impressió"
+          },
+          "print_planned_mass_g": {
+            "name": "Massa planificada de la impressió"
+          },
+          "print_planned_length_mm": {
+            "name": "Longitud planificada de la impressió"
+          },
           "bed_temp": {
             "name": "Temperatura del llit"
           },
@@ -830,6 +843,18 @@
           },
           "color_name": {
             "name": "Nom del color"
+          },
+          "print_usage_mass_g": {
+            "name": "Massa utilitzada en la impressió"
+          },
+          "print_usage_length_mm": {
+            "name": "Longitud utilitzada en la impressió"
+          },
+          "print_planned_mass_g": {
+            "name": "Massa planificada de la impressió"
+          },
+          "print_planned_length_mm": {
+            "name": "Longitud planificada de la impressió"
           }
         }
       },

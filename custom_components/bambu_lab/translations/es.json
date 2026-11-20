@@ -11,7 +11,8 @@
       "event_printer_error_cleared": "Error de HMS borrado",
       "event_printer_missing_sdcard": "Falta tarjeta SD",
       "event_timelapse_downloaded": "Timelapse descargado",
-      "event_print_layer_changed": "Capa de impresión cambiada"
+      "event_print_layer_changed": "Capa de impresión cambiada",
+      "event_filament_used": "Filamento utilizado"
     }
   },
   "config": {
@@ -748,6 +749,18 @@
           "tray_weight": {
             "name": "Peso máximo del filamento"
           },
+          "print_usage_mass_g": {
+            "name": "Masa utilizada en la impresión"
+          },
+          "print_usage_length_mm": {
+            "name": "Longitud utilizada en la impresión"
+          },
+          "print_planned_mass_g": {
+            "name": "Masa planificada de la impresión"
+          },
+          "print_planned_length_mm": {
+            "name": "Longitud planificada de la impresión"
+          },
           "bed_temp": {
             "name": "temperatura de la cama"
           },
@@ -830,6 +843,18 @@
           },
           "color_name": {
             "name": "Nombre del color"
+          },
+          "print_usage_mass_g": {
+            "name": "Masa utilizada en la impresión"
+          },
+          "print_usage_length_mm": {
+            "name": "Longitud utilizada en la impresión"
+          },
+          "print_planned_mass_g": {
+            "name": "Masa planificada de la impresión"
+          },
+          "print_planned_length_mm": {
+            "name": "Longitud planificada de la impresión"
           }
         }
       },
