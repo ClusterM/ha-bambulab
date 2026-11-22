@@ -42,6 +42,10 @@ Each fan has a fan entity you can switch and set the speed of, and a fan speed s
 | ----------------- | -------------------------------------------------- |
 | Current Layer     |                                                    |
 | Total Layer Count |                                                    |
+| Total Filament Changes     | FTPS only. \*\* See Note                  |
+| Completed Filament Changes | FTPS only. \*\* See Note                  |
+| Total Purges               | FTPS only. \*\* See Note                  |
+| Completed Purges           | FTPS only. \*\* See Note                  |
 | Print Progress    |                                                    |
 | Print Elapsed Time |                                                   |
 | Print Type        | Where the print came from, e.g. cloud, local or idle |
@@ -93,6 +97,10 @@ The Print Status Card can show the end time with `show_end_time: true` (from v3.
 - `prints/active_print_job.json` in the file cache, written when the integration saw the print start. It is only used when the task name, task id and plate of the running print match.
 
 If neither is available, for example when a multi-filament print was started while Home Assistant was down on older firmware, the totals are still reported but not the per-tray split.
+</Info>
+
+<Info>
+\*\* Filament change and purge counts come from the plate gcode inside the active 3MF, so they require **FTPS** and stay unknown until the file has been parsed. A filament change is any switch of the active slicer filament (`M620 S<n>A`); the initial load and the final unload are not counted. A purge is a change that flushes material (`M620.10 ... L` greater than zero). On dual-nozzle printers a switch between filaments that stay loaded in different nozzles is a change but not a purge. The completed counts follow the current print layer and may be off by one layer; they equal the totals once the print finishes. When objects are skipped, changes in the skipped layers are still counted as completed.
 </Info>
 
 ## Miscellaneous
