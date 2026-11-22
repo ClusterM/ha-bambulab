@@ -37,6 +37,8 @@ The print canceled and print error events are only a transient event from the pr
 
 If MQTT `layer_num` advances by **one** at a time, the integration may emit several events in one update when the 3MF was downloaded late (catch-up). If `layer_num` **jumps by more than one** (for example after skipping objects on the plate), only the newly completed layer is credited — intermediate 3MF layers are not treated as printed.
 
+If Home Assistant (or the integration) starts while a print is already running, or after it has finished, events are only fired for layers completed after startup. Layers printed before that are not reported again, so automations that deduct filament (e.g. Spoolman) do not count them twice; their usage is still included in the per-tray print usage attributes. Catch-up only applies when the integration saw the print start and the 3MF was downloaded late.
+
 The *Filament used* data: `entity_id` is the AMS tray or external spool sensor (null if it isn't registered yet), `tray_id` the flat tray index (the 0-based AMS slot, 255 for the external spool, extended indices for the AMS HT), `layer` the 0-based 3MF layer index and `filament_index` the slicer's filament index from the 3MF.
 
 The printer sensor that exposes HMS errors as a list would be very complex to handle correctly in the multi-error case, so the HMS error event just gives you the most recent error to allow much easier handling in a notification.
