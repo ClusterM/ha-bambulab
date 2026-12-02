@@ -410,6 +410,8 @@ class BambuDataUpdateCoordinator(DataUpdateCoordinator):
                 result = self._service_call_unload_filament(data)
             case "set_filament":
                 result = self._service_call_set_filament(data)
+            case "reset_filament":
+                result = self._service_call_reset_filament(data)
             case "get_filament_data":
                 result = self._service_call_get_filament_data(data)
             case "force_filament_sync":
@@ -753,6 +755,20 @@ class BambuDataUpdateCoordinator(DataUpdateCoordinator):
         command['print']['nozzle_temp_max'] = data.get('nozzle_temp_max', '240')
 
         self.client.publish(command)
+
+    def _service_call_reset_filament(self, data: dict):
+        # Bambu Studio resets a slot with the ams_filament_setting it sets one with:
+        # blank filament fields, no temperatures and a transparent white color.
+        return self._service_call_set_filament(
+            {
+                **data,
+                "tray_info_idx": "",
+                "tray_type": "",
+                "tray_color": "FFFFFF00",
+                "nozzle_temp_min": 0,
+                "nozzle_temp_max": 0,
+            }
+        )
 
     def _service_call_get_filament_data(self, data: dict):
         # Create a copy of FILAMENT_DATA
