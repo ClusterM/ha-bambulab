@@ -28,7 +28,7 @@ def context():
     model = coordinator.get_model()
     model.has_full_printer_data = True
     model.info.device_type = Printers.P1S
-    model.print_fun.mqtt_signature_required = False
+    model.print_fun.mqtt_control_blocked = False
     model.supports_feature.return_value = False
     coordinator.data.print_error.awaiting_filament_load_confirmation = True
     entry = SimpleNamespace(entry_id="entry", data={"serial": "PRINTER"})
@@ -46,7 +46,7 @@ def test_platform_adds_both_buttons(context):
 
 def test_no_buttons_when_commands_need_signing(context):
     coordinator, entry, hass = context
-    coordinator.get_model().print_fun.mqtt_signature_required = True
+    coordinator.get_model().print_fun.mqtt_control_blocked = True
     entities = []
     asyncio.run(async_setup_entry(hass, entry, entities.extend))
     assert not entities

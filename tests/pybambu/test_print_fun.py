@@ -7,6 +7,7 @@ from pybambu.models import PrintFun
 class TestPrintFunSignatureDetection(unittest.TestCase):
     def setUp(self):
         self.client = MagicMock()
+        self.client.mqtt_signing_enabled = False
         self.fun = PrintFun(client=self.client)
 
     def test_fun_bit29_set_means_secured(self):
