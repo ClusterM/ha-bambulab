@@ -36,7 +36,7 @@ def coordinator():
     coordinator.get_model().info.online = True
     coordinator.get_model().info.serial = "PRINTER"
     coordinator.get_model().has_full_printer_data = True
-    coordinator.get_model().print_fun.mqtt_signature_required = False
+    coordinator.get_model().print_fun.mqtt_control_blocked = False
     coordinator.get_air_purifier_device.return_value = {"identifiers": {(DOMAIN, "TEST-E1")}}
     return coordinator
 
@@ -138,11 +138,11 @@ def test_fan_preset_turn_on_off_and_error_handling(coordinator):
 
 def test_signed_commands_and_detachment_block_control(coordinator):
     fan = BambuLabAirPurifierFan(coordinator)
-    coordinator.get_model().print_fun.mqtt_signature_required = True
+    coordinator.get_model().print_fun.mqtt_control_blocked = True
     assert fan.supported_features == FanEntityFeature(0)
     with pytest.raises(HomeAssistantError, match="unsigned"):
         fan.turn_on()
-    coordinator.get_model().print_fun.mqtt_signature_required = False
+    coordinator.get_model().print_fun.mqtt_control_blocked = False
     coordinator.get_model().air_purifier.connected = False
     assert not fan.available
     with pytest.raises(HomeAssistantError):

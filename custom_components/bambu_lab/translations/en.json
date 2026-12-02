@@ -114,7 +114,10 @@
             "data": {
               "disable_ssl_verify": "Disable SSL verification",
               "enable_firmware_update": "Enable firmware update support",
-              "register_cards": "Add the Bambu Lab cards to the dashboard resources (they stay while any printer has this on):"
+              "register_cards": "Add the Bambu Lab cards to the dashboard resources (they stay while any printer has this on):",
+              "slicer_key": "Slicer private key (optional):",
+              "slicer_cert": "Slicer certificate (optional):",
+              "slicer_crl": "Slicer CRL (optional):"
             }
           }
         }
@@ -138,7 +141,10 @@
             "data": {
               "disable_ssl_verify": "Disable SSL verification",
               "enable_firmware_update": "Enable firmware update support",
-              "register_cards": "Add the Bambu Lab cards to the dashboard resources (they stay while any printer has this on):"
+              "register_cards": "Add the Bambu Lab cards to the dashboard resources (they stay while any printer has this on):",
+              "slicer_key": "Slicer private key (optional):",
+              "slicer_cert": "Slicer certificate (optional):",
+              "slicer_crl": "Slicer CRL (optional):"
             }
           }
         }
@@ -243,7 +249,10 @@
             "data": {
               "disable_ssl_verify": "Disable SSL verification",
               "enable_firmware_update": "Enable firmware update support",
-              "register_cards": "Add the Bambu Lab cards to the dashboard resources (they stay while any printer has this on):"
+              "register_cards": "Add the Bambu Lab cards to the dashboard resources (they stay while any printer has this on):",
+              "slicer_key": "Slicer private key (optional):",
+              "slicer_cert": "Slicer certificate (optional):",
+              "slicer_crl": "Slicer CRL (optional):"
             }
           }
         }
@@ -266,7 +275,10 @@
             "data": {
               "disable_ssl_verify": "Disable SSL verification",
               "enable_firmware_update": "Enable firmware update support",
-              "register_cards": "Add the Bambu Lab cards to the dashboard resources (they stay while any printer has this on):"
+              "register_cards": "Add the Bambu Lab cards to the dashboard resources (they stay while any printer has this on):",
+              "slicer_key": "Slicer private key (optional):",
+              "slicer_cert": "Slicer certificate (optional):",
+              "slicer_crl": "Slicer CRL (optional):"
             }
           }
         }

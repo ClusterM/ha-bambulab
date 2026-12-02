@@ -27,7 +27,7 @@ def context():
     model = coordinator.get_model()
     model.has_full_printer_data = True
     model.info.device_type = Printers.H3C
-    model.print_fun.mqtt_signature_required = False
+    model.print_fun.mqtt_control_blocked = False
     model.hotend_rack.can_move = True
     model.hotend_rack.move.return_value = True
     model.supports_feature.side_effect = lambda feature: feature == Features.HOTEND_RACK
@@ -53,7 +53,7 @@ def test_no_buttons_for_other_models_signed_commands_or_missing_rack(context, mo
     coordinator, entry, hass = context
     printer = coordinator.get_model()
     printer.info.device_type = model
-    printer.print_fun.mqtt_signature_required = signed
+    printer.print_fun.mqtt_control_blocked = signed
     printer.supports_feature.side_effect = lambda feature: feature == Features.HOTEND_RACK and rack_exists
     entities = []
     asyncio.run(async_setup_entry(hass, entry, entities.extend))
