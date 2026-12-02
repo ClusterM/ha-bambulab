@@ -57,7 +57,7 @@ def _publish_set_filament(
         data={"serial": "SERIAL", "device_type": device_type}
     )
     coordinator.client = MagicMock()
-    coordinator.client.get_device().print_fun.mqtt_signature_required = False
+    coordinator.client.get_device().print_fun.mqtt_control_blocked = False
     coordinator.client.get_device().supports_feature.side_effect = lambda feature: (
         dual_nozzles if feature == Features.DUAL_NOZZLES else False
     )
