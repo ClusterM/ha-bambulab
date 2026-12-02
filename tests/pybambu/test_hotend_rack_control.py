@@ -16,7 +16,7 @@ def rack():
     client._device = SimpleNamespace(
         info=SimpleNamespace(device_type=Printers.H3C, online=True),
         print_job=SimpleNamespace(gcode_state="IDLE"),
-        print_fun=SimpleNamespace(mqtt_signature_required=False),
+        print_fun=SimpleNamespace(mqtt_control_blocked=False),
         has_full_printer_data=True,
         supports_feature=lambda feature: True,
     )
@@ -77,7 +77,7 @@ def test_busy_offline_signed_and_other_models_are_blocked(rack):
     device = rack._client._device
     for obj, attr, value, reset in (
         (device.info, "online", False, True),
-        (device.print_fun, "mqtt_signature_required", True, False),
+        (device.print_fun, "mqtt_control_blocked", True, False),
         (device.info, "device_type", Printers.H2C, Printers.H3C),
         (device, "has_full_printer_data", False, True),
     ):

@@ -41,7 +41,7 @@ def _publish_set_filament(data: dict) -> list:
     coordinator = object.__new__(BambuDataUpdateCoordinator)
     coordinator._hass = MagicMock()
     coordinator.client = MagicMock()
-    coordinator.client.get_device().print_fun.mqtt_signature_required = False
+    coordinator.client.get_device().print_fun.mqtt_control_blocked = False
     coordinator.get_ha_printer_device = lambda: printer_device
 
     async def fire():

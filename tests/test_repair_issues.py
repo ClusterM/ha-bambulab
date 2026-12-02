@@ -71,7 +71,7 @@ def _created_issue_ids():
 def test_repair_restored_inactive_after_restart_is_raised_again(coordinator, registry):
     registry.async_get_issue.return_value = SimpleNamespace(active=False)
     print_fun = PrintFun(
-        client=SimpleNamespace(callback=coordinator.event_handler_internal)
+        client=SimpleNamespace(callback=coordinator.event_handler_internal, mqtt_signing_enabled=False)
     )
 
     print_fun.print_update(DEVELOPER_MODE_OFF)
