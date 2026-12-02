@@ -42,6 +42,10 @@ Each fan has a fan entity you can switch and set the speed of, and a fan speed s
 | ----------------- | -------------------------------------------------- |
 | Current Layer     |                                                    |
 | Total Layer Count |                                                    |
+| Total Filament Changes     | FTPS only. \*\* See Note                  |
+| Completed Filament Changes | FTPS only. \*\* See Note                  |
+| Total Purges               | FTPS only. \*\* See Note                  |
+| Completed Purges           | FTPS only. \*\* See Note                  |
 | Print Progress    |                                                    |
 | Print Elapsed Time |                                                   |
 | Print Type        | Where the print came from, e.g. cloud, local or idle |
@@ -93,6 +97,10 @@ The Print Status Card can show the end time with `show_end_time: true` (from v3.
 - `prints/active_print_job.json` in the file cache, written when the integration saw the print start. It is only used when the task name, task id and plate of the running print match.
 
 If neither is available, for example when a multi-filament print was started while Home Assistant was down on older firmware, the totals are still reported but not the per-tray split.
+</Info>
+
+<Info>
+\*\* Filament change and purge counts come from the plate gcode inside the active 3MF, so they require **FTPS** and stay unknown until the file has been parsed. A filament change is any switch of the active slicer filament (`M620 S<n>A`); the initial load and the final unload are not counted. Purges are meant to match the number of waste pieces ejected into the chute: a change that flushes material (`M620.10 ... L` greater than zero), plus the first load of every nozzle used by the print — the start of the print and, on dual-nozzle printers, the first switch to the second nozzle. The start-of-print purge is counted as completed once the first layer is being printed. On dual-nozzle printers a later switch between filaments that stay loaded in different nozzles is a change but not a purge (nozzles are taken from `filament_map` in the gcode). A long purge that the printer ejects in several pieces is still counted once. The completed counts follow the current print layer and may be off by one layer; they equal the totals once the print finishes. When objects are skipped, changes in the skipped layers are still counted as completed.
 </Info>
 
 ## Miscellaneous
@@ -183,6 +191,14 @@ drying binary sensors describe the whole AMS. It exposes up to nine trays.
 | Remaining Filament  |            |
 | Spool serial number |            |
 | Type                | Filament type (e.g. `PLA`), `Empty`, or `?` |
+| Print usage mass    | Grams used on this tray in the **current** print so far (**FTPS** only) |
+| Print usage length  | Millimeters used on this tray in the current print so far (**FTPS** only) |
+| Print planned mass  | Estimated total grams for this tray by end of print (`used + remaining` from 3MF, current `print.mapping`) |
+| Print planned length| Estimated total millimeters for this tray by end of print |
+
+<Info>
+**Print usage / planned attributes** require **FTPS** and an active or recently finished job with a parsed 3MF. Outside printing or without FTPS they are omitted (or zero). After auto-refill, already-used material stays on the old tray; remaining layers are projected onto trays from the **current** `print.mapping`.
+</Info>
 
 <Info>
 **Empty vs unknown:** These are different from the sensor **state** string.
@@ -227,6 +243,10 @@ The heater is also switched off whenever the printer is offline, the AMS humidit
 | Nozzle max temp |            |
 | Nozzle min temp |            |
 | Type            |            |
+| Print usage mass | Same as AMS tray attributes (**FTPS** only) |
+| Print usage length | |
+| Print planned mass | |
+| Print planned length | |
 
 ## Filament Inventory
 

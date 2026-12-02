@@ -55,7 +55,7 @@ def _load_caramel(tray):
 def test_ams_tray_sensor(client, entity):
     tray = AMSTray(client)
     model = entity.coordinator.get_model.return_value
-    model.ams.data = {0: SimpleNamespace(tray=[tray])}
+    model.ams.data = {0: SimpleNamespace(model="AMS", tray=[tray])}
     sensor = _sensor(AMS_SENSORS, "tray_1")
 
     assert sensor.extra_attributes(entity)["color_name"] is None

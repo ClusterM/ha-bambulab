@@ -11,7 +11,8 @@
       "event_printer_error_cleared": "Errore HMS cancellato",
       "event_printer_missing_sdcard": "Scheda SD mancante",
       "event_timelapse_downloaded": "Timelapse scaricato",
-      "event_print_layer_changed": "Il livello di stampa è cambiato"
+      "event_print_layer_changed": "Il livello di stampa è cambiato",
+      "event_filament_used": "Filamento utilizzato"
     }
   },
   "config": {
@@ -748,6 +749,18 @@
           "tray_weight": {
             "name": "Peso massimo del filamento"
           },
+          "print_usage_mass_g": {
+            "name": "Massa utilizzata per la stampa"
+          },
+          "print_usage_length_mm": {
+            "name": "Lunghezza utilizzata per la stampa"
+          },
+          "print_planned_mass_g": {
+            "name": "Massa pianificata per la stampa"
+          },
+          "print_planned_length_mm": {
+            "name": "Lunghezza pianificata per la stampa"
+          },
           "bed_temp": {
             "name": "Temperatura del letto"
           },
@@ -830,6 +843,18 @@
           },
           "color_name": {
             "name": "Nome del colore"
+          },
+          "print_usage_mass_g": {
+            "name": "Massa utilizzata per la stampa"
+          },
+          "print_usage_length_mm": {
+            "name": "Lunghezza utilizzata per la stampa"
+          },
+          "print_planned_mass_g": {
+            "name": "Massa pianificata per la stampa"
+          },
+          "print_planned_length_mm": {
+            "name": "Lunghezza pianificata per la stampa"
           }
         }
       },

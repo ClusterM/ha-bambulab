@@ -11,7 +11,8 @@
       "event_printer_error_cleared": "Erro HMS eliminado",
       "event_printer_missing_sdcard": "Cartão SD ausente",
       "event_timelapse_downloaded": "Lapso de tempo baixado",
-      "event_print_layer_changed": "Camada de impressão alterada"
+      "event_print_layer_changed": "Camada de impressão alterada",
+      "event_filament_used": "Filamento utilizado"
     }
   },
   "config": {
@@ -748,6 +749,18 @@
           "tray_weight": {
             "name": "Peso máximo de filamento"
           },
+          "print_usage_mass_g": {
+            "name": "Massa utilizada na impressão"
+          },
+          "print_usage_length_mm": {
+            "name": "Comprimento utilizado na impressão"
+          },
+          "print_planned_mass_g": {
+            "name": "Massa planejada da impressão"
+          },
+          "print_planned_length_mm": {
+            "name": "Comprimento planejado da impressão"
+          },
           "bed_temp": {
             "name": "Temperatura da cama"
           },
@@ -815,6 +828,18 @@
           },
           "tray_weight": {
             "name": "Peso máximo de filamento"
+          },
+          "print_usage_mass_g": {
+            "name": "Massa utilizada na impressão"
+          },
+          "print_usage_length_mm": {
+            "name": "Comprimento utilizado na impressão"
+          },
+          "print_planned_mass_g": {
+            "name": "Massa planejada da impressão"
+          },
+          "print_planned_length_mm": {
+            "name": "Comprimento planejado da impressão"
           },
           "bed_temp": {
             "name": "Temperatura da cama"

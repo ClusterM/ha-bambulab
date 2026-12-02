@@ -11,7 +11,8 @@
       "event_printer_error_cleared": "HMS-Fehler behoben",
       "event_printer_missing_sdcard": "SD-Karte fehlt",
       "event_timelapse_downloaded": "Zeitraffer heruntergeladen",
-      "event_print_layer_changed": "Druckebene geändert"
+      "event_print_layer_changed": "Druckebene geändert",
+      "event_filament_used": "Filament verbraucht"
     }
   },
   "config": {
@@ -831,6 +832,18 @@
           },
           "color_name": {
             "name": "Farbname"
+          },
+          "print_usage_mass_g": {
+            "name": "Verbrauchte Druckmasse"
+          },
+          "print_usage_length_mm": {
+            "name": "Verbrauchte Drucklänge"
+          },
+          "print_planned_mass_g": {
+            "name": "Geplante Druckmasse"
+          },
+          "print_planned_length_mm": {
+            "name": "Geplante Drucklänge"
           }
         }
       },
@@ -899,6 +912,18 @@
           },
           "color_name": {
             "name": "Farbname"
+          },
+          "print_usage_mass_g": {
+            "name": "Verbrauchte Druckmasse"
+          },
+          "print_usage_length_mm": {
+            "name": "Verbrauchte Drucklänge"
+          },
+          "print_planned_mass_g": {
+            "name": "Geplante Druckmasse"
+          },
+          "print_planned_length_mm": {
+            "name": "Geplante Drucklänge"
           }
         }
       },
