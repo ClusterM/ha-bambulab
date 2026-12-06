@@ -1,114 +1,127 @@
 from __future__ import annotations
 
+import asyncio
 import copy
 import ftplib
+import html
+import io
 import json
 import math
 import os
-import io
-import html
-import re
 import random
-import threading
+import re
 import shutil
+import threading
 import time
-
-from dataclasses import dataclass, field
-from datetime import datetime, timezone, timedelta
-from dateutil import parser, tz
-from pathlib import Path
-from zipfile import ZipFile
-from typing import List, Union
 import xml.etree.ElementTree as ElementTree
+from dataclasses import dataclass, field
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+from typing import List, Union
+from zipfile import ZipFile
+
+from dateutil import parser, tz
 from PIL import Image
-import asyncio
 
 from .air_purifier import AirPurifier
 from .bambu_cloud import CloudAuthError
-from .filament_colors import get_filament_color_name
-from .utils import (
-    search,
-    fan_percentage,
-    fan_percentage_to_gcode,
-    get_current_stage,
-    get_filament_name,
-    get_ip_address_from_int,
-    get_printer_type,
-    get_speed_name,
-    get_hw_version,
-    get_sw_version,
-    compare_version,
-    get_end_time,
-    get_HMS_error_text,
-    get_print_error_text,
-    get_HMS_severity,
-    get_HMS_module,
-    set_temperature_to_gcode,
-    get_upgrade_url,
-    upgrade_template,
-    get_wiki_url_for_hms_error,
-    ams_tray_spool_loaded,
+from .commands import (
+    AIRDUCT_SET_MODE_TEMPLATE,
+    BUZZER_SET_ALARM,
+    BUZZER_SET_BEEPING,
+    BUZZER_SET_SILENT,
+    CHAMBER_LIGHT_2_OFF,
+    CHAMBER_LIGHT_2_ON,
+    CHAMBER_LIGHT_OFF,
+    CHAMBER_LIGHT_ON,
+    GET_VERSION,
+    HEATBED_LIGHT_OFF,
+    HEATBED_LIGHT_ON,
+    PROMPT_SOUND_DISABLE,
+    PROMPT_SOUND_ENABLE,
+    SPEED_PROFILE_TEMPLATE,
+    SWITCH_LIVEVIEW_CAMERA_TEMPLATE,
 )
 from .const import (
-    LOGGER,
-    Features,
-    FansEnum,
-    HMS_STATUS_CODES,
-    Home_Flag_Values,
-    Stat_Flag_Values,
-    Printers,
-    SPEED_PROFILE,
-    GCODE_STATE_OPTIONS,
-    PRINT_TYPE_OPTIONS,
     AIRDUCT_MODES,
     AMS_CONNECTED_NOZZLES,
-    AMS_PLACEHOLDER_SERIALS,
-    LIVEVIEW_CAMERAS,
-    NOZZLE_SIDES,
-    TempEnum,
-    Print_Fun_Values,
-    Print_Flag3_Values,
-    UNKNOWN_TRAY_LABEL,
-    AMS_STATUS_MAIN,
-    AMS_STATUS_MAIN_IDLE,
-    AMS_STATUS_MAIN_FILAMENT_CHANGE,
-    AMS_STATUS_MAIN_ASSIST,
     AMS_FILAMENT_CHANGE_STEPS,
-    AMSTrayStateFlags,
+    AMS_PLACEHOLDER_SERIALS,
+    AMS_STATUS_MAIN,
+    AMS_STATUS_MAIN_ASSIST,
+    AMS_STATUS_MAIN_FILAMENT_CHANGE,
+    AMS_STATUS_MAIN_IDLE,
+    GCODE_STATE_OPTIONS,
+    HMS_STATUS_CODES,
+    LIVEVIEW_CAMERAS,
+    LOGGER,
+    NOZZLE_SIDES,
+    PRINT_TYPE_OPTIONS,
     RACK_AMS_MODULES,
     RACK_AMS_SLOT_COUNT,
     RACK_AMS_TYPES,
+    SPEED_PROFILE,
     SWAPTEK_TOOL_COUNT,
+    UNKNOWN_TRAY_LABEL,
+    AMSTrayStateFlags,
+    FansEnum,
+    Features,
+    Home_Flag_Values,
+    Print_Flag3_Values,
+    Print_Fun_Values,
+    Printers,
+    Stat_Flag_Values,
+    TempEnum,
 )
-from .commands import (
-    GET_VERSION,
-    CHAMBER_LIGHT_ON,
-    CHAMBER_LIGHT_OFF,
-    CHAMBER_LIGHT_2_ON,
-    CHAMBER_LIGHT_2_OFF,
-    PROMPT_SOUND_ENABLE,
-    PROMPT_SOUND_DISABLE,
-    AIRDUCT_SET_MODE_TEMPLATE,
-    SPEED_PROFILE_TEMPLATE,
-    SWITCH_LIVEVIEW_CAMERA_TEMPLATE,
-    BUZZER_SET_SILENT,
-    BUZZER_SET_ALARM,
-    BUZZER_SET_BEEPING,
-    HEATBED_LIGHT_ON,
-    HEATBED_LIGHT_OFF,
-)
+from .filament_colors import get_filament_color_name
+from .filament_usage import analyze_plate_from_zipfile
 from .media_sources import (
     Ftps990MediaSource,
+    ProgressCallback,
     RemoteMediaError,
     RemoteMediaFile,
     RemoteMediaSource,
-    ProgressCallback,
     Tcp6000MediaSource,
     canonical_storage,
     dedupe_remote_files,
     sort_newest_first,
     source_priority,
     storage_cache_segment,
+)
+from .print_filament import (
+    FilamentPrintState,
+    build_slice_metadata_planned,
+    clear_filament_print_state,
+    get_filament_change_counts,
+    get_tray_planned,
+    get_tray_usage,
+    pop_filament_used_events,
+    process_layer_updates,
+    sync_plate_usage_on_parse,
+    update_filament_mapping,
+)
+from .utils import (
+    ams_tray_spool_loaded,
+    compare_version,
+    fan_percentage,
+    fan_percentage_to_gcode,
+    get_current_stage,
+    get_end_time,
+    get_filament_name,
+    get_HMS_error_text,
+    get_HMS_module,
+    get_HMS_severity,
+    get_hw_version,
+    get_ip_address_from_int,
+    get_print_error_text,
+    get_printer_type,
+    get_speed_name,
+    get_sw_version,
+    get_upgrade_url,
+    get_wiki_url_for_hms_error,
+    search,
+    set_temperature_to_gcode,
+    upgrade_template,
 )
 
 # Seconds between get_version requests while the firmware version or the serial of an attached AMS
@@ -1491,6 +1504,7 @@ class PrintJob:
         self._active_print_record_deleted = False
         # The restart record written for the print that is running, None once the printer is idle.
         self._active_print_record = None
+        self._filament_print = FilamentPrintState()
 
     @property
     def elapsed_time(self) -> int | None:
@@ -1614,6 +1628,7 @@ class PrintJob:
 
     def print_update(self, data) -> bool:
         old_data = f"{self.__dict__}"
+        previous_mqtt_layer = self.current_layer
 
         # Example payload:
         # {
@@ -1687,6 +1702,7 @@ class PrintJob:
         self._tray_mapping = data.get("mapping", self._tray_mapping)
         self._skipped_objects = data.get("s_obj", self._skipped_objects)
         self._gcode_start_time = str(data.get("gcode_start_time", self._gcode_start_time))
+        update_filament_mapping(self._filament_print, data)
 
         # Initialize task data at startup.
         if previous_gcode_state == "unknown" and self.gcode_state != "unknown":
@@ -1717,6 +1733,7 @@ class PrintJob:
 
             # Clear existing cover & pick image data before attempting any fresh download.
             self._clear_model_data()
+            self._filament_print.print_start_observed = True
 
             # Generate the start_time when printer moves from idle to another state. Original attempt with remaining time
             # becoming non-zero didn't work as it never bounced to zero in at least the scenario where a print was canceled.
@@ -1826,6 +1843,15 @@ class PrintJob:
                 new_hours = round((duration.total_seconds() / 60 / 60) * 100) / 100
                 LOGGER.debug(f"NEW USAGE HOURS: {new_hours}")
                 self._client._device.info.usage_hours += new_hours
+
+        process_layer_updates(
+            self._filament_print,
+            previous_mqtt_layer=previous_mqtt_layer,
+            current_mqtt_layer=self.current_layer,
+            gcode_state=self.gcode_state,
+            ftp_enabled=self._client.ftp_enabled,
+            device=self._client._device,
+        )
 
         self._update_active_print_record()
 
@@ -1986,6 +2012,30 @@ class PrintJob:
                 LOGGER.debug(f"Ignoring invalid start_time in active print record: {record['start_time']}")
         self._active_print_record = record
         LOGGER.info(f"Restored AMS mapping {self.ams_mapping} for '{self._subtask_name}' after restart")
+
+    def pop_filament_used_events(self):
+        return pop_filament_used_events(self._filament_print)
+
+    def get_tray_print_usage(self, flat_tray: int):
+        return get_tray_usage(self._filament_print, flat_tray)
+
+    def get_tray_print_planned(self, flat_tray: int):
+        return get_tray_planned(
+            self._filament_print,
+            flat_tray,
+            device=self._client._device,
+            gcode_state=self.gcode_state,
+            ftp_enabled=self._client.ftp_enabled,
+        )
+
+    def get_filament_change_counts(self):
+        if not self._client.ftp_enabled:
+            return None
+        return get_filament_change_counts(
+            self._filament_print,
+            current_mqtt_layer=self.current_layer,
+            gcode_state=self.gcode_state,
+        )
 
     # FTP implementation differences between P1 and X1 printers:
     # - X1 includes the path in the returned filenames for the NLST command
@@ -3097,6 +3147,7 @@ class PrintJob:
         self._ams_print_weights = {}
         self._ams_print_lengths = {}
         self.gcode_file_downloaded = ""
+        clear_filament_print_state(self._filament_print)
 
     def _clear_pick_data(self):
         LOGGER.debug("Clearing pick data")
@@ -3627,6 +3678,31 @@ class PrintJob:
                     plate_json_bytes=plate_json_bytes,
                     pick_image_bytes=pick_image_bytes,
                 )
+
+                if plate_number is not None:
+                    try:
+                        sync_plate_usage_on_parse(
+                            self._filament_print,
+                            analyze_plate_from_zipfile(archive, int(plate_number)),
+                            current_mqtt_layer=self.current_layer,
+                            gcode_state=self.gcode_state,
+                            device=self._client._device,
+                        )
+                        self._filament_print.slice_metadata_planned = (
+                            build_slice_metadata_planned(
+                                self._filament_print.plate_usage,
+                                self._filament_print.filament_mapping,
+                            )
+                        )
+                        LOGGER.debug(
+                            "Plate usage parsed: %s layers, %s filaments",
+                            len(self._filament_print.plate_usage.layers),
+                            len(self._filament_print.plate_usage.filaments),
+                        )
+                    except Exception as e:
+                        LOGGER.error(f"Failed to parse per-layer plate usage: {e}")
+
+            archive.close()
 
         except Exception as e:
             LOGGER.error(f"Unexpected error parsing model data: {e}")

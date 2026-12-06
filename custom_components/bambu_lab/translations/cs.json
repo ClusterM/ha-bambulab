@@ -11,7 +11,8 @@
       "event_printer_error_cleared": "Chyba HMS vyřešena",
       "event_printer_missing_sdcard": "Chybí SD karta",
       "event_timelapse_downloaded": "Timelapse stažen",
-      "event_print_layer_changed": "Vrstva tisku změněna"
+      "event_print_layer_changed": "Vrstva tisku změněna",
+      "event_filament_used": "Použitý filament"
     }
   },
   "config": {
@@ -825,6 +826,18 @@
           "tray_weight": {
             "name": "Maximální hmotnost filamentu"
           },
+          "print_usage_mass_g": {
+            "name": "Spotřebovaná hmotnost tisku"
+          },
+          "print_usage_length_mm": {
+            "name": "Spotřebovaná délka tisku"
+          },
+          "print_planned_mass_g": {
+            "name": "Plánovaná hmotnost tisku"
+          },
+          "print_planned_length_mm": {
+            "name": "Plánovaná délka tisku"
+          },
           "bed_temp": {
             "name": "Teplota postele"
           },
@@ -907,6 +920,18 @@
           },
           "color_name": {
             "name": "Název barvy"
+          },
+          "print_usage_mass_g": {
+            "name": "Spotřebovaná hmotnost tisku"
+          },
+          "print_usage_length_mm": {
+            "name": "Spotřebovaná délka tisku"
+          },
+          "print_planned_mass_g": {
+            "name": "Plánovaná hmotnost tisku"
+          },
+          "print_planned_length_mm": {
+            "name": "Plánovaná délka tisku"
           }
         }
       },

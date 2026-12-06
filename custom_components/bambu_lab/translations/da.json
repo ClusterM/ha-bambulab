@@ -11,7 +11,8 @@
       "event_printer_error_cleared": "HMS fejl ryddet",
       "event_printer_missing_sdcard": "Mangler SD-kort",
       "event_timelapse_downloaded": "Timelapse downloadet",
-      "event_print_layer_changed": "Udskriftslag ændret"
+      "event_print_layer_changed": "Udskriftslag ændret",
+      "event_filament_used": "Filament brugt"
     }
   },
   "config": {
@@ -748,6 +749,18 @@
           "tray_weight": {
             "name": "Maksimal vægt af glødetråd"
           },
+          "print_usage_mass_g": {
+            "name": "Forbrugt printmasse"
+          },
+          "print_usage_length_mm": {
+            "name": "Forbrugt printlængde"
+          },
+          "print_planned_mass_g": {
+            "name": "Planlagt printmasse"
+          },
+          "print_planned_length_mm": {
+            "name": "Planlagt printlængde"
+          },
           "bed_temp": {
             "name": "Sengetemperatur"
           },
@@ -830,6 +843,18 @@
           },
           "color_name": {
             "name": "Farvenavn"
+          },
+          "print_usage_mass_g": {
+            "name": "Forbrugt printmasse"
+          },
+          "print_usage_length_mm": {
+            "name": "Forbrugt printlængde"
+          },
+          "print_planned_mass_g": {
+            "name": "Planlagt printmasse"
+          },
+          "print_planned_length_mm": {
+            "name": "Planlagt printlængde"
           }
         }
       },
