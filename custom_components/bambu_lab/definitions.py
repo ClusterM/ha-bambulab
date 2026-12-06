@@ -982,6 +982,7 @@ PRINTER_SENSORS: tuple[BambuLabSensorEntityDescription, ...] = (
                     if self.coordinator.get_model().supports_feature(Features.K_VALUE)
                     else {}
                 ),
+                "cali_idx": self.coordinator.get_model().ams.active_tray.cali_idx,
                 "tray_weight": self.coordinator.get_model().ams.active_tray.tray_weight,
                 "name": self.coordinator.get_model().ams.active_tray.name,
                 "nozzle_temp_min": self.coordinator.get_model().ams.active_tray.nozzle_temp_min,
@@ -1195,6 +1196,9 @@ VIRTUAL_TRAY_SENSORS: tuple[BambuLabSensorEntityDescription, ...] = (
                 if self.coordinator.get_model().supports_feature(Features.K_VALUE)
                 else {}
             ),
+            "cali_idx": self.coordinator.get_model()
+            .external_spool[self.index]
+            .cali_idx,
             "tray_weight": self.coordinator.get_model()
             .external_spool[self.index]
             .tray_weight,
@@ -1399,6 +1403,10 @@ def _tray_sensor(tray_index: int, display_number: int) -> BambuLabAMSSensorEntit
                 if self.coordinator.get_model().supports_feature(Features.K_VALUE)
                 else {}
             ),
+            "cali_idx": self.coordinator.get_model()
+            .ams.data[self.index]
+            .tray[idx]
+            .cali_idx,
             "tray_weight": self.coordinator.get_model()
             .ams.data[self.index]
             .tray[idx]
