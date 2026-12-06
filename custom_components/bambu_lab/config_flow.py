@@ -57,6 +57,9 @@ AMS_HEATER_MODE = "ams_heater"
 BOOLEAN_SELECTOR = BooleanSelector()
 NUMBER_SELECTOR = TextSelector(TextSelectorConfig(type=TextSelectorType.NUMBER))
 TEXT_SELECTOR = TextSelector(TextSelectorConfig(type=TextSelectorType.TEXT))
+MULTILINE_TEXT_SELECTOR = TextSelector(
+    TextSelectorConfig(type=TextSelectorType.TEXT, multiline=True)
+)
 PASSWORD_SELECTOR = TextSelector(TextSelectorConfig(type=TextSelectorType.PASSWORD))
 REGION_LIST = [
     SelectOptionDict(value="AsiaPacific", label="Asia Pacific"),
@@ -676,6 +679,9 @@ class BambuLabFlowHandler(config_entries.ConfigFlow, domain=DOMAIN):
                         "register_cards": user_input["advanced"].get(
                             "register_cards", True
                         ),
+                        "slicer_cert": user_input["advanced"].get("slicer_cert", ""),
+                        "slicer_key": user_input["advanced"].get("slicer_key", ""),
+                        "slicer_crl": user_input["advanced"].get("slicer_crl", ""),
                         "force_ip": force_ip,
                     }
 
@@ -695,6 +701,21 @@ class BambuLabFlowHandler(config_entries.ConfigFlow, domain=DOMAIN):
             True
             if user_input is None
             else user_input.get("advanced", {}).get("register_cards", True)
+        )
+        default_slicer_key = (
+            ""
+            if user_input is None
+            else user_input.get("advanced", {}).get("slicer_key", "")
+        )
+        default_slicer_cert = (
+            ""
+            if user_input is None
+            else user_input.get("advanced", {}).get("slicer_cert", "")
+        )
+        default_slicer_crl = (
+            ""
+            if user_input is None
+            else user_input.get("advanced", {}).get("slicer_crl", "")
         )
 
         # Build form
@@ -719,6 +740,19 @@ class BambuLabFlowHandler(config_entries.ConfigFlow, domain=DOMAIN):
                     vol.Required(
                         "register_cards", default=default_register_cards
                     ): BOOLEAN_SELECTOR,
+                    # Use suggested_value (not default) so clearing the field saves as empty.
+                    vol.Optional(
+                        "slicer_cert",
+                        description={"suggested_value": default_slicer_cert},
+                    ): MULTILINE_TEXT_SELECTOR,
+                    vol.Optional(
+                        "slicer_key",
+                        description={"suggested_value": default_slicer_key},
+                    ): MULTILINE_TEXT_SELECTOR,
+                    vol.Optional(
+                        "slicer_crl",
+                        description={"suggested_value": default_slicer_crl},
+                    ): MULTILINE_TEXT_SELECTOR,
                 }
             ),
             {"collapsed": True},
@@ -785,6 +819,9 @@ class BambuLabFlowHandler(config_entries.ConfigFlow, domain=DOMAIN):
                     "register_cards": user_input["advanced"].get(
                         "register_cards", True
                     ),
+                    "slicer_cert": user_input["advanced"].get("slicer_cert", ""),
+                    "slicer_key": user_input["advanced"].get("slicer_key", ""),
+                    "slicer_crl": user_input["advanced"].get("slicer_crl", ""),
                     "force_ip": (
                         user_input["host"] != bambu.get_device().info.ip_address
                     ),
@@ -824,6 +861,21 @@ class BambuLabFlowHandler(config_entries.ConfigFlow, domain=DOMAIN):
             if user_input is None
             else user_input.get("advanced", {}).get("register_cards", True)
         )
+        default_slicer_key = (
+            ""
+            if user_input is None
+            else user_input.get("advanced", {}).get("slicer_key", "")
+        )
+        default_slicer_cert = (
+            ""
+            if user_input is None
+            else user_input.get("advanced", {}).get("slicer_cert", "")
+        )
+        default_slicer_crl = (
+            ""
+            if user_input is None
+            else user_input.get("advanced", {}).get("slicer_crl", "")
+        )
 
         # Build form
         fields: OrderedDict[vol.Marker, Any] = OrderedDict()
@@ -846,6 +898,19 @@ class BambuLabFlowHandler(config_entries.ConfigFlow, domain=DOMAIN):
                     vol.Required(
                         "register_cards", default=default_register_cards
                     ): BOOLEAN_SELECTOR,
+                    # Use suggested_value (not default) so clearing the field saves as empty.
+                    vol.Optional(
+                        "slicer_cert",
+                        description={"suggested_value": default_slicer_cert},
+                    ): MULTILINE_TEXT_SELECTOR,
+                    vol.Optional(
+                        "slicer_key",
+                        description={"suggested_value": default_slicer_key},
+                    ): MULTILINE_TEXT_SELECTOR,
+                    vol.Optional(
+                        "slicer_crl",
+                        description={"suggested_value": default_slicer_crl},
+                    ): MULTILINE_TEXT_SELECTOR,
                 }
             ),
             {"collapsed": True},
@@ -1213,6 +1278,11 @@ class BambuOptionsFlowHandler(config_entries.OptionsFlow):
                         "register_cards",
                         self._config_entry.options.get("register_cards", True),
                     )
+                    options["slicer_cert"] = user_input["advanced"].get(
+                        "slicer_cert", ""
+                    )
+                    options["slicer_key"] = user_input["advanced"].get("slicer_key", "")
+                    options["slicer_crl"] = user_input["advanced"].get("slicer_crl", "")
 
                     title = device["dev_id"]
                     self.hass.config_entries.async_update_entry(
@@ -1261,6 +1331,23 @@ class BambuOptionsFlowHandler(config_entries.OptionsFlow):
                 "register_cards", self._config_entry.options.get("register_cards", True)
             )
         )
+        # After submit, missing optional keys mean the user cleared them — do not
+        # fall back to the previously stored options value.
+        default_slicer_key = (
+            self._config_entry.options.get("slicer_key", "")
+            if user_input is None
+            else user_input.get("advanced", {}).get("slicer_key", "")
+        )
+        default_slicer_cert = (
+            self._config_entry.options.get("slicer_cert", "")
+            if user_input is None
+            else user_input.get("advanced", {}).get("slicer_cert", "")
+        )
+        default_slicer_crl = (
+            self._config_entry.options.get("slicer_crl", "")
+            if user_input is None
+            else user_input.get("advanced", {}).get("slicer_crl", "")
+        )
         default_disable_ssl_verify = (
             self._config_entry.options.get("disable_ssl_verify", False)
             if user_input is None
@@ -1307,6 +1394,19 @@ class BambuOptionsFlowHandler(config_entries.OptionsFlow):
                     vol.Required(
                         "register_cards", default=default_register_cards
                     ): BOOLEAN_SELECTOR,
+                    # Use suggested_value (not default) so clearing the field saves as empty.
+                    vol.Optional(
+                        "slicer_cert",
+                        description={"suggested_value": default_slicer_cert},
+                    ): MULTILINE_TEXT_SELECTOR,
+                    vol.Optional(
+                        "slicer_key",
+                        description={"suggested_value": default_slicer_key},
+                    ): MULTILINE_TEXT_SELECTOR,
+                    vol.Optional(
+                        "slicer_crl",
+                        description={"suggested_value": default_slicer_crl},
+                    ): MULTILINE_TEXT_SELECTOR,
                 }
             ),
             {"collapsed": True},
@@ -1366,6 +1466,9 @@ class BambuOptionsFlowHandler(config_entries.OptionsFlow):
                     "register_cards",
                     self._config_entry.options.get("register_cards", True),
                 )
+                options["slicer_cert"] = user_input["advanced"].get("slicer_cert", "")
+                options["slicer_key"] = user_input["advanced"].get("slicer_key", "")
+                options["slicer_crl"] = user_input["advanced"].get("slicer_crl", "")
 
                 title = self._config_entry.data['serial']
                 self.hass.config_entries.async_update_entry(
@@ -1400,6 +1503,23 @@ class BambuOptionsFlowHandler(config_entries.OptionsFlow):
                 "register_cards", self._config_entry.options.get("register_cards", True)
             )
         )
+        # After submit, missing optional keys mean the user cleared them — do not
+        # fall back to the previously stored options value.
+        default_slicer_key = (
+            self._config_entry.options.get("slicer_key", "")
+            if user_input is None
+            else user_input.get("advanced", {}).get("slicer_key", "")
+        )
+        default_slicer_cert = (
+            self._config_entry.options.get("slicer_cert", "")
+            if user_input is None
+            else user_input.get("advanced", {}).get("slicer_cert", "")
+        )
+        default_slicer_crl = (
+            self._config_entry.options.get("slicer_crl", "")
+            if user_input is None
+            else user_input.get("advanced", {}).get("slicer_crl", "")
+        )
         default_disable_ssl_verify = self._config_entry.options.get('disable_ssl_verify', False) if user_input is None else user_input.get('advanced', {}).get('disable_ssl_verify', self._config_entry.options.get('disable_ssl_verify', ''))
         default_enable_firmware_update = self._config_entry.options.get('enable_firmware_update', False) if user_input is None else user_input.get('advanced', {}).get('enable_firmware_update', self._config_entry.options.get('enable_firmware_update', ''))
 
@@ -1421,6 +1541,19 @@ class BambuOptionsFlowHandler(config_entries.OptionsFlow):
                     vol.Required(
                         "register_cards", default=default_register_cards
                     ): BOOLEAN_SELECTOR,
+                    # Use suggested_value (not default) so clearing the field saves as empty.
+                    vol.Optional(
+                        "slicer_cert",
+                        description={"suggested_value": default_slicer_cert},
+                    ): MULTILINE_TEXT_SELECTOR,
+                    vol.Optional(
+                        "slicer_key",
+                        description={"suggested_value": default_slicer_key},
+                    ): MULTILINE_TEXT_SELECTOR,
+                    vol.Optional(
+                        "slicer_crl",
+                        description={"suggested_value": default_slicer_crl},
+                    ): MULTILINE_TEXT_SELECTOR,
                 }
             ),
             {"collapsed": True},

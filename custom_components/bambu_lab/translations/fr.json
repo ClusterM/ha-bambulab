@@ -98,7 +98,10 @@
             "data": {
               "disable_ssl_verify": "Désactiver la vérification SSL",
               "enable_firmware_update": "Activer la prise en charge de la mise à jour du micrologiciel",
-              "register_cards": "Ajoutez les cartes Bambu Lab aux ressources du tableau de bord (elles restent pendant qu'une imprimante l'active) :"
+              "register_cards": "Ajoutez les cartes Bambu Lab aux ressources du tableau de bord (elles restent pendant qu'une imprimante l'active) :",
+              "slicer_key": "Clé privée du slicer (facultatif) :",
+              "slicer_cert": "Certificat du slicer (facultatif) :",
+              "slicer_crl": "CRL du slicer (facultatif) :"
             }
           }
         }
@@ -122,7 +125,10 @@
             "data": {
               "disable_ssl_verify": "Désactiver la vérification SSL",
               "enable_firmware_update": "Activer la prise en charge de la mise à jour du micrologiciel",
-              "register_cards": "Ajoutez les cartes Bambu Lab aux ressources du tableau de bord (elles restent pendant qu'une imprimante l'active) :"
+              "register_cards": "Ajoutez les cartes Bambu Lab aux ressources du tableau de bord (elles restent pendant qu'une imprimante l'active) :",
+              "slicer_key": "Clé privée du slicer (facultatif) :",
+              "slicer_cert": "Certificat du slicer (facultatif) :",
+              "slicer_crl": "CRL du slicer (facultatif) :"
             }
           }
         }
@@ -221,7 +227,10 @@
             "data": {
               "disable_ssl_verify": "Désactiver la vérification SSL",
               "enable_firmware_update": "Activer la prise en charge de la mise à jour du micrologiciel",
-              "register_cards": "Ajoutez les cartes Bambu Lab aux ressources du tableau de bord (elles restent pendant qu'une imprimante l'active) :"
+              "register_cards": "Ajoutez les cartes Bambu Lab aux ressources du tableau de bord (elles restent pendant qu'une imprimante l'active) :",
+              "slicer_key": "Clé privée du slicer (facultatif) :",
+              "slicer_cert": "Certificat du slicer (facultatif) :",
+              "slicer_crl": "CRL du slicer (facultatif) :"
             }
           }
         }
@@ -244,7 +253,10 @@
             "data": {
               "disable_ssl_verify": "Désactiver la vérification SSL",
               "enable_firmware_update": "Activer la prise en charge de la mise à jour du micrologiciel",
-              "register_cards": "Ajoutez les cartes Bambu Lab aux ressources du tableau de bord (elles restent pendant qu'une imprimante l'active) :"
+              "register_cards": "Ajoutez les cartes Bambu Lab aux ressources du tableau de bord (elles restent pendant qu'une imprimante l'active) :",
+              "slicer_key": "Clé privée du slicer (facultatif) :",
+              "slicer_cert": "Certificat du slicer (facultatif) :",
+              "slicer_crl": "CRL du slicer (facultatif) :"
             }
           }
         }

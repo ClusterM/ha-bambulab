@@ -98,7 +98,10 @@
             "data": {
               "disable_ssl_verify": "Wyłącz weryfikację SSL",
               "enable_firmware_update": "Włącz aktualizację oprogramowania",
-              "register_cards": "Dodaj karty Bambu Lab do zasobów pulpitu nawigacyjnego (pozostają, dopóki dowolna drukarka ma tę opcję):"
+              "register_cards": "Dodaj karty Bambu Lab do zasobów pulpitu nawigacyjnego (pozostają, dopóki dowolna drukarka ma tę opcję):",
+              "slicer_key": "Klucz prywatny slicera (opcjonalnie):",
+              "slicer_cert": "Certyfikat slicera (opcjonalnie):",
+              "slicer_crl": "CRL slicera (opcjonalnie):"
             }
           }
         }
@@ -122,7 +125,10 @@
             "data": {
               "disable_ssl_verify": "Wyłącz weryfikację SSL",
               "enable_firmware_update": "Włącz aktualizację oprogramowania",
-              "register_cards": "Dodaj karty Bambu Lab do zasobów pulpitu nawigacyjnego (pozostają, dopóki dowolna drukarka ma tę opcję):"
+              "register_cards": "Dodaj karty Bambu Lab do zasobów pulpitu nawigacyjnego (pozostają, dopóki dowolna drukarka ma tę opcję):",
+              "slicer_key": "Klucz prywatny slicera (opcjonalnie):",
+              "slicer_cert": "Certyfikat slicera (opcjonalnie):",
+              "slicer_crl": "CRL slicera (opcjonalnie):"
             }
           }
         }
@@ -221,7 +227,10 @@
             "data": {
               "disable_ssl_verify": "Wyłącz weryfikację SSL",
               "enable_firmware_update": "Włącz aktualizację oprogramowania",
-              "register_cards": "Dodaj karty Bambu Lab do zasobów pulpitu nawigacyjnego (pozostają, dopóki dowolna drukarka ma tę opcję):"
+              "register_cards": "Dodaj karty Bambu Lab do zasobów pulpitu nawigacyjnego (pozostają, dopóki dowolna drukarka ma tę opcję):",
+              "slicer_key": "Klucz prywatny slicera (opcjonalnie):",
+              "slicer_cert": "Certyfikat slicera (opcjonalnie):",
+              "slicer_crl": "CRL slicera (opcjonalnie):"
             }
           }
         }
@@ -244,7 +253,10 @@
             "data": {
               "disable_ssl_verify": "Wyłącz weryfikację SSL",
               "enable_firmware_update": "Włącz aktualizację oprogramowania",
-              "register_cards": "Dodaj karty Bambu Lab do zasobów pulpitu nawigacyjnego (pozostają, dopóki dowolna drukarka ma tę opcję):"
+              "register_cards": "Dodaj karty Bambu Lab do zasobów pulpitu nawigacyjnego (pozostają, dopóki dowolna drukarka ma tę opcję):",
+              "slicer_key": "Klucz prywatny slicera (opcjonalnie):",
+              "slicer_cert": "Certyfikat slicera (opcjonalnie):",
+              "slicer_crl": "CRL slicera (opcjonalnie):"
             }
           }
         }

@@ -40,7 +40,11 @@ def coordinator(monkeypatch):
 @pytest.fixture
 def print_fun(coordinator):
     """The real detection, delivering its events to the coordinator."""
-    return PrintFun(client=SimpleNamespace(callback=coordinator.event_handler_internal))
+    return PrintFun(
+        client=SimpleNamespace(
+            callback=coordinator.event_handler_internal, mqtt_signing_enabled=False
+        )
+    )
 
 
 def _printer_ready(coordinator):

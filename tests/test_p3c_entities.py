@@ -96,7 +96,7 @@ def test_rack_buttons():
     coordinator = make_coordinator()
     model = coordinator.get_model()
     model.has_full_printer_data = True
-    model.print_fun.mqtt_signature_required = False
+    model.print_fun.mqtt_control_blocked = False
     model.supports_feature.side_effect = lambda feature: feature == Features.HOTEND_RACK
     coordinator.get_hotend_rack_device.return_value = {"identifiers": {(DOMAIN, "TESTSERIAL_rack")}}
     hass = SimpleNamespace(data={DOMAIN: {"entry": coordinator}})

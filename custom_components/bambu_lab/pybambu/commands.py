@@ -196,3 +196,12 @@ EXTRUSION_CALI_SEL_TEMPLATE = {
         "nozzle_diameter": "0.4",
     }
 }
+
+APP_CERT_INSTALL_TEMPLATE = {
+    "security": {
+        "command": "app_cert_install",
+        "sequence_id": "0",
+        "app_cert": "",
+        "crl": "",
+    }
+}
