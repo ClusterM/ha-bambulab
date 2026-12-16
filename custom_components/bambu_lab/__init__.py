@@ -454,7 +454,7 @@ async def async_call_service(
 
     try:
         result = await asyncio.wait_for(future, timeout=timeout)
-        if service in ("extrude_retract", "get_filament_data"):
+        if service in ("extrude_retract", "get_filament_data", "get_pa_profiles"):
             # Only report result for service calls that return a result to avoid confusion.
             if isinstance(result, (list, dict, tuple)):
                 LOGGER.debug(
@@ -605,6 +605,8 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
         "force_filament_sync": SupportsResponse.NONE,
         "clear_file_cache": SupportsResponse.NONE,
         "delete_cached_file": SupportsResponse.NONE,
+        "get_pa_profiles": SupportsResponse.ONLY,
+        "select_pa_profile": SupportsResponse.NONE,
     }
     for command in services:
         hass.services.async_register(

@@ -261,3 +261,12 @@ SWITCH_LIVEVIEW_CAMERA_TEMPLATE = {
         "version": 1,
     }
 }
+
+EXTRUSION_CALI_GET_TEMPLATE = {
+    "print": {
+        "sequence_id": "0",
+        "command": "extrusion_cali_get",
+        "filament_id": "",
+        "nozzle_diameter": "0.4",
+    }
+}
