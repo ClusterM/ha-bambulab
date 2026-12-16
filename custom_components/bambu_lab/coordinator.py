@@ -187,6 +187,9 @@ class BambuDataUpdateCoordinator(DataUpdateCoordinator):
             STORAGE_DIR, LEARNED_FILAMENTS_STORAGE_FILE
         )
         config["slicer_settings_startup_delay"] = slicer_settings_startup_delay
+        config["device_cert_path"] = hass.config.path(
+            f".storage/bambu_lab/certs/{config['serial']}.pem"
+        )
         self.client = BambuClient(config)
         remove_legacy_makerworld_device(hass, entry)
         remove_legacy_filament_inventory_entity(hass, entry)
@@ -494,7 +497,7 @@ class BambuDataUpdateCoordinator(DataUpdateCoordinator):
             write_action = False
 
         if write_action:
-            if self.get_model().print_fun.mqtt_signature_required:
+            if self.get_model().print_fun.mqtt_control_blocked:
                 LOGGER.error("Printer firmware requires mqtt encryption. All control actions are blocked.")
                 self._report_encryption_enabled_issue(True)
                 return False

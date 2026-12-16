@@ -133,7 +133,7 @@ async def async_setup_entry(
 
     if (
         not coordinator.get_model().info.is_hybrid_mode_blocking
-        and not coordinator.get_model().print_fun.mqtt_signature_required
+        and not coordinator.get_model().print_fun.mqtt_control_blocked
     ):
         for description in NUMBERS:
             if description.exists_fn(coordinator):

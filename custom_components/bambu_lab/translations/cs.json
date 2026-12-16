@@ -100,7 +100,10 @@
             "data": {
               "disable_ssl_verify": "Zakázat ověřování SSL",
               "enable_firmware_update": "Povolit podporu aktualizace firmwaru",
-              "register_cards": "Přidejte karty Bambu Lab do zdrojů řídicího panelu (zůstanou, dokud je tato tiskárna zapnutá):"
+              "register_cards": "Přidejte karty Bambu Lab do zdrojů řídicího panelu (zůstanou, dokud je tato tiskárna zapnutá):",
+              "slicer_key": "Soukromý klíč sliceru (volitelné):",
+              "slicer_cert": "Certifikát sliceru (volitelné):",
+              "slicer_crl": "CRL sliceru (volitelné):"
             }
           }
         }
@@ -124,7 +127,10 @@
             "data": {
               "disable_ssl_verify": "Zakázat ověřování SSL",
               "enable_firmware_update": "Povolit podporu aktualizace firmwaru",
-              "register_cards": "Přidejte karty Bambu Lab do zdrojů řídicího panelu (zůstanou, dokud je tato tiskárna zapnutá):"
+              "register_cards": "Přidejte karty Bambu Lab do zdrojů řídicího panelu (zůstanou, dokud je tato tiskárna zapnutá):",
+              "slicer_key": "Soukromý klíč sliceru (volitelné):",
+              "slicer_cert": "Certifikát sliceru (volitelné):",
+              "slicer_crl": "CRL sliceru (volitelné):"
             }
           }
         }
@@ -227,7 +233,10 @@
             "data": {
               "disable_ssl_verify": "Zakázat ověřování SSL",
               "enable_firmware_update": "Povolit podporu aktualizace firmwaru",
-              "register_cards": "Přidejte karty Bambu Lab do zdrojů řídicího panelu (zůstanou, dokud je tato tiskárna zapnutá):"
+              "register_cards": "Přidejte karty Bambu Lab do zdrojů řídicího panelu (zůstanou, dokud je tato tiskárna zapnutá):",
+              "slicer_key": "Soukromý klíč sliceru (volitelné):",
+              "slicer_cert": "Certifikát sliceru (volitelné):",
+              "slicer_crl": "CRL sliceru (volitelné):"
             }
           }
         }
@@ -250,7 +259,10 @@
             "data": {
               "disable_ssl_verify": "Zakázat ověřování SSL",
               "enable_firmware_update": "Povolit podporu aktualizace firmwaru",
-              "register_cards": "Přidejte karty Bambu Lab do zdrojů řídicího panelu (zůstanou, dokud je tato tiskárna zapnutá):"
+              "register_cards": "Přidejte karty Bambu Lab do zdrojů řídicího panelu (zůstanou, dokud je tato tiskárna zapnutá):",
+              "slicer_key": "Soukromý klíč sliceru (volitelné):",
+              "slicer_cert": "Certifikát sliceru (volitelné):",
+              "slicer_crl": "CRL sliceru (volitelné):"
             }
           }
         }
