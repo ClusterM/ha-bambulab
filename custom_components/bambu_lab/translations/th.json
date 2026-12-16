@@ -12,7 +12,8 @@
       "event_printer_missing_sdcard": "การ์ด SD หายไป",
       "event_timelapse_downloaded": "ดาวน์โหลดไทม์แลปส์แล้ว",
       "event_print_layer_changed": "เลเยอร์การพิมพ์เปลี่ยนไป",
-      "event_active_tray_changed": "ถาดที่ใช้งานอยู่มีการเปลี่ยนแปลง"
+      "event_active_tray_changed": "ถาดที่ใช้งานอยู่มีการเปลี่ยนแปลง",
+      "event_filament_used": "ใช้เส้นใยแล้ว"
     }
   },
   "config": {
@@ -832,6 +833,18 @@
           },
           "in_extruder": {
             "name": "ในเครื่องอัดรีด"
+          },
+          "print_usage_mass_g": {
+            "name": "น้ำหนักที่ใช้พิมพ์"
+          },
+          "print_usage_length_mm": {
+            "name": "ความยาวที่ใช้พิมพ์"
+          },
+          "print_planned_mass_g": {
+            "name": "น้ำหนักที่วางแผนพิมพ์"
+          },
+          "print_planned_length_mm": {
+            "name": "ความยาวที่วางแผนพิมพ์"
           }
         }
       },
@@ -903,6 +916,18 @@
           },
           "in_extruder": {
             "name": "ในเครื่องอัดรีด"
+          },
+          "print_usage_mass_g": {
+            "name": "น้ำหนักที่ใช้พิมพ์"
+          },
+          "print_usage_length_mm": {
+            "name": "ความยาวที่ใช้พิมพ์"
+          },
+          "print_planned_mass_g": {
+            "name": "น้ำหนักที่วางแผนพิมพ์"
+          },
+          "print_planned_length_mm": {
+            "name": "ความยาวที่วางแผนพิมพ์"
           }
         }
       },

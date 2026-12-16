@@ -12,7 +12,8 @@
       "event_printer_missing_sdcard": "Mangler SD-kort",
       "event_timelapse_downloaded": "Timelapse downloadet",
       "event_print_layer_changed": "Udskriftslag ændret",
-      "event_active_tray_changed": "Aktiv bakke skiftet"
+      "event_active_tray_changed": "Aktiv bakke skiftet",
+      "event_filament_used": "Filament brugt"
     }
   },
   "config": {
@@ -823,6 +824,18 @@
           },
           "in_extruder": {
             "name": "I ekstruder"
+          },
+          "print_usage_mass_g": {
+            "name": "Forbrugt printmasse"
+          },
+          "print_usage_length_mm": {
+            "name": "Forbrugt printlængde"
+          },
+          "print_planned_mass_g": {
+            "name": "Planlagt printmasse"
+          },
+          "print_planned_length_mm": {
+            "name": "Planlagt printlængde"
           }
         }
       },
@@ -894,6 +907,18 @@
           },
           "in_extruder": {
             "name": "I ekstruder"
+          },
+          "print_usage_mass_g": {
+            "name": "Forbrugt printmasse"
+          },
+          "print_usage_length_mm": {
+            "name": "Forbrugt printlængde"
+          },
+          "print_planned_mass_g": {
+            "name": "Planlagt printmasse"
+          },
+          "print_planned_length_mm": {
+            "name": "Planlagt printlængde"
           }
         }
       },

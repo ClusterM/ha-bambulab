@@ -41,7 +41,7 @@ def test_printer_sensor_keys_are_unique():
 def test_ams_tray_sensor(client, entity):
     tray = _tray(client, remain_g=612)
     entity.coordinator.get_model.return_value.ams.data = {
-        0: SimpleNamespace(tray=[tray])
+        0: SimpleNamespace(model="AMS", tray=[tray])
     }
 
     attributes = next(s for s in AMS_SENSORS if s.key == "tray_1").extra_attributes(

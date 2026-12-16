@@ -12,7 +12,8 @@
       "event_printer_error": "HMS error",
       "event_printer_error_cleared": "HMS error cleared",
       "event_printer_missing_sdcard": "Missing SD card",
-      "event_timelapse_downloaded": "Timelapse downloaded"
+      "event_timelapse_downloaded": "Timelapse downloaded",
+      "event_filament_used": "Filament used"
     }
   },
   "config": {
@@ -1049,6 +1050,18 @@
       "total_layers": {
         "name": "Total layer count"
       },
+      "filament_changes_total": {
+        "name": "Total filament changes"
+      },
+      "filament_changes_done": {
+        "name": "Completed filament changes"
+      },
+      "purges_total": {
+        "name": "Total purges"
+      },
+      "purges_done": {
+        "name": "Completed purges"
+      },
       "active_tray": {
         "name": "Active tray",
         "state": {
@@ -1229,6 +1242,18 @@
           },
           "tray_weight": {
             "name": "Maximum weight of filament"
+          },
+          "print_usage_mass_g": {
+            "name": "Print usage mass"
+          },
+          "print_usage_length_mm": {
+            "name": "Print usage length"
+          },
+          "print_planned_mass_g": {
+            "name": "Print planned mass"
+          },
+          "print_planned_length_mm": {
+            "name": "Print planned length"
           }
         }
       },
@@ -1300,6 +1325,18 @@
           },
           "tray_weight": {
             "name": "Maximum weight of filament"
+          },
+          "print_usage_mass_g": {
+            "name": "Print usage mass"
+          },
+          "print_usage_length_mm": {
+            "name": "Print usage length"
+          },
+          "print_planned_mass_g": {
+            "name": "Print planned mass"
+          },
+          "print_planned_length_mm": {
+            "name": "Print planned length"
           }
         }
       },

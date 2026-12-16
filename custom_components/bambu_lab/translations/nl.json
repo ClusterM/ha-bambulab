@@ -12,7 +12,8 @@
       "event_printer_missing_sdcard": "Ontbrekende SD-kaart",
       "event_timelapse_downloaded": "Time-lapse gedownload",
       "event_print_layer_changed": "Printlaag gewijzigd",
-      "event_active_tray_changed": "Actieve lade gewijzigd"
+      "event_active_tray_changed": "Actieve lade gewijzigd",
+      "event_filament_used": "Filament gebruikt"
     }
   },
   "config": {
@@ -829,6 +830,18 @@
           },
           "in_extruder": {
             "name": "In extruder"
+          },
+          "print_usage_mass_g": {
+            "name": "Gebruikte printmassa"
+          },
+          "print_usage_length_mm": {
+            "name": "Gebruikte printlengte"
+          },
+          "print_planned_mass_g": {
+            "name": "Geplande printmassa"
+          },
+          "print_planned_length_mm": {
+            "name": "Geplande printlengte"
           }
         }
       },
@@ -900,6 +913,18 @@
           },
           "in_extruder": {
             "name": "In extruder"
+          },
+          "print_usage_mass_g": {
+            "name": "Gebruikte printmassa"
+          },
+          "print_usage_length_mm": {
+            "name": "Gebruikte printlengte"
+          },
+          "print_planned_mass_g": {
+            "name": "Geplande printmassa"
+          },
+          "print_planned_length_mm": {
+            "name": "Geplande printlengte"
           }
         }
       },

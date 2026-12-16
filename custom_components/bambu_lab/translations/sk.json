@@ -12,7 +12,8 @@
       "event_printer_missing_sdcard": "Chýba SD karta",
       "event_timelapse_downloaded": "Časozber bol stiahnutý",
       "event_print_layer_changed": "Vrstva tlače zmenená",
-      "event_active_tray_changed": "Aktívny zásobník zmenený"
+      "event_active_tray_changed": "Aktívny zásobník zmenený",
+      "event_filament_used": "Použitý filament"
     }
   },
   "config": {
@@ -823,6 +824,18 @@
           },
           "in_extruder": {
             "name": "V extrudéri"
+          },
+          "print_usage_mass_g": {
+            "name": "Spotrebovaná hmotnosť tlače"
+          },
+          "print_usage_length_mm": {
+            "name": "Spotrebovaná dĺžka tlače"
+          },
+          "print_planned_mass_g": {
+            "name": "Plánovaná hmotnosť tlače"
+          },
+          "print_planned_length_mm": {
+            "name": "Plánovaná dĺžka tlače"
           }
         }
       },
@@ -894,6 +907,18 @@
           },
           "in_extruder": {
             "name": "V extrudéri"
+          },
+          "print_usage_mass_g": {
+            "name": "Spotrebovaná hmotnosť tlače"
+          },
+          "print_usage_length_mm": {
+            "name": "Spotrebovaná dĺžka tlače"
+          },
+          "print_planned_mass_g": {
+            "name": "Plánovaná hmotnosť tlače"
+          },
+          "print_planned_length_mm": {
+            "name": "Plánovaná dĺžka tlače"
           }
         }
       },

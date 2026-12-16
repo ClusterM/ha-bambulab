@@ -12,7 +12,8 @@
       "event_printer_missing_sdcard": "Brakująca karta SD",
       "event_timelapse_downloaded": "Pobrano timelapse",
       "event_print_layer_changed": "Warstwa wydruku została zmieniona",
-      "event_active_tray_changed": "Zmieniono aktywną tacę"
+      "event_active_tray_changed": "Zmieniono aktywną tacę",
+      "event_filament_used": "Zużyty filament"
     }
   },
   "config": {
@@ -835,6 +836,18 @@
           },
           "in_extruder": {
             "name": "W wytłaczarce"
+          },
+          "print_usage_mass_g": {
+            "name": "Zużyta masa wydruku"
+          },
+          "print_usage_length_mm": {
+            "name": "Zużyta długość wydruku"
+          },
+          "print_planned_mass_g": {
+            "name": "Planowana masa wydruku"
+          },
+          "print_planned_length_mm": {
+            "name": "Planowana długość wydruku"
           }
         }
       },
@@ -906,6 +919,18 @@
           },
           "in_extruder": {
             "name": "W wytłaczarce"
+          },
+          "print_usage_mass_g": {
+            "name": "Zużyta masa wydruku"
+          },
+          "print_usage_length_mm": {
+            "name": "Zużyta długość wydruku"
+          },
+          "print_planned_mass_g": {
+            "name": "Planowana masa wydruku"
+          },
+          "print_planned_length_mm": {
+            "name": "Planowana długość wydruku"
           }
         }
       },
